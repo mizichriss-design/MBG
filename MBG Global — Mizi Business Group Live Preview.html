@@ -1,0 +1,1995 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="description" content="MBG Global (Mizi Business Group) — Poultry, incubators, auto parts, and verified international marketplace with live multi-language & multi-currency support." />
+  <meta name="robots" content="index, follow" />
+  <title>MBG Global — Mizi Business Group | International Live Preview</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ["Cormorant Garamond", "Georgia", "serif"],
+            display: ["Playfair Display", "Georgia", "serif"],
+            sans: ["Inter", "system-ui", "sans-serif"],
+            mono: ["JetBrains Mono", "monospace"],
+          },
+          colors: {
+            mbgBlue: { 950: "#051E47", 900: "#082E6B", 800: "#0D47A1", 700: "#1565C0", 600: "#1976D2", 100: "#E3F2FD", 50: "#F4F8FE" },
+            mbgGold: { 400: "#FFC107", 300: "#FFD54F", 100: "#FFF8E1" },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root { --mbg-primary: #082E6B; --mbg-secondary: #1565C0; --mbg-accent: #FFC107; --mbg-bg: #FFFFFF; }
+    body.mbg-full-bg { background-size: cover !important; background-position: center !important; background-repeat: no-repeat !important; background-attachment: fixed !important; }
+    .mbg-watermark-layer { pointer-events: none; position: fixed; inset: 0; z-index: 25; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: center; justify-items: center; opacity: 0.06; transform: rotate(-24deg) scale(1.15); }
+    .mbg-watermark-layer span { font-weight: 900; letter-spacing: 0.25em; text-transform: uppercase; color: #082e6b; font-size: clamp(1.4rem, 3.2vw, 3rem); white-space: nowrap; }
+    @keyframes mbgSlideFade {
+      0% { opacity: 0; transform: translateX(14px) scale(0.985); }
+      100% { opacity: 1; transform: translateX(0) scale(1); }
+    }
+    .mbg-slide-animate { animation: mbgSlideFade 0.45s ease-out both; }
+    @keyframes mbgRise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes mbgPulseRing { 0%, 100% { box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.55); } 50% { box-shadow: 0 0 0 10px rgba(250, 204, 21, 0); } }
+    @keyframes mbgFloat { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-5px); } }
+    .anim-rise { animation: mbgRise 0.55s ease-out both; }
+    .anim-pulse { animation: mbgPulseRing 2s infinite; }
+    .anim-float { animation: mbgFloat 3s ease-in-out infinite; }
+    .anim-none { animation: none !important; }
+    .mbg-reblue { filter: hue-rotate(12deg) saturate(1.25); outline: 2px solid #1d4ed8; }
+    .btn-shape-pill { border-radius: 9999px; }
+    .btn-shape-rounded { border-radius: 0.75rem; }
+    .btn-shape-square { border-radius: 0px; }
+    .btn-shape-circle { border-radius: 9999px; width: 2.75rem; height: 2.75rem; padding: 0; justify-content: center; }
+    .btn-shape-cut { clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%); }
+    .btn-shape-outline { background: #ffffff !important; color: #082e6b !important; border: 2px solid #082e6b !important; }
+    .btn-shape-3d { box-shadow: 0 5px 0 #041b42; transform: translateY(-2px); }
+    .btn-shape-gradient { background: linear-gradient(135deg, #082e6b 0%, #1d4ed8 55%, #eab308 100%) !important; color: #ffffff !important; }
+  </style>
+</head>
+<body id="mainAppBody" class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col selection:bg-mbgGold-400 selection:text-mbgBlue-950">
+  <div id="mbgWatermarkOverlay" class="mbg-watermark-layer hidden" aria-hidden="true"></div>
+  <div id="mbgToast" role="status" aria-live="polite" class="fixed top-14 right-5 z-[220] hidden max-w-sm rounded-2xl bg-mbgBlue-950 text-white border-l-4 border-mbgGold-400 px-4 py-3 text-xs font-semibold shadow-2xl"></div>
+
+  <!-- ALWAYS-ACCESSIBLE LIVE PREVIEW SWITCHER BAR -->
+  <div class="sticky top-0 z-[120] bg-slate-950 text-white px-4 py-2 text-[11px] flex flex-wrap items-center justify-between gap-2 border-b border-mbgGold-400/40">
+    <div class="flex items-center gap-2 font-bold">
+      <span class="px-2 py-0.5 rounded-full bg-mbgGold-400 text-mbgBlue-950 text-[10px] font-black uppercase">Live Preview</span>
+      <span class="text-slate-300">MBG Global Multi-Language &amp; Multi-Currency Storefront</span>
+      <span id="supabaseStatusBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-emerald-300 text-[10px] font-mono">Supabase Ready</span>
+    </div>
+    <div class="flex items-center gap-1.5">
+      <button type="button" onclick="showEntryGate()" id="previewGateBtn" class="px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 font-bold cursor-pointer">Entry Gate</button>
+      <button type="button" onclick="enterStorefront('customer')" id="previewStoreBtn" class="px-3 py-1 rounded-lg bg-mbgGold-400 text-mbgBlue-950 font-black cursor-pointer">Storefront</button>
+      <button type="button" onclick="enterStorefront('advertiser')" id="previewAdvBtn" class="px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 font-bold cursor-pointer">Advertiser</button>
+    </div>
+  </div>
+
+  <!-- ADMIN-ATTACHED CUSTOMER CHATBOT WIDGET -->
+  <div id="attachedAiWidget" class="fixed bottom-5 right-5 z-[95] hidden flex flex-col items-end">
+    <div id="attachedAiDrawer" class="hidden mb-2 w-80 sm:w-96 bg-white rounded-2xl border-2 border-mbgBlue-900 shadow-2xl overflow-hidden flex flex-col">
+      <div class="bg-mbgBlue-950 text-white px-4 py-3 text-xs font-bold flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span id="attachedAiHeaderGlyph" class="text-base">&#10022;</span>
+          <span id="attachedAiHeaderName">MBG AI Assistant</span>
+        </div>
+        <button type="button" onclick="toggleAiDrawer()" class="text-mbgGold-300 hover:text-white cursor-pointer text-sm">&#10005;</button>
+      </div>
+      <div id="attachedAiMessages" class="p-3 h-64 overflow-y-auto space-y-2 text-xs bg-slate-50">
+        <div class="text-left"><span class="inline-block bg-white border border-slate-200 px-3 py-2 rounded-2xl rounded-tl-sm text-slate-700">Hello! How can I help you with Mizi Business Group products, currencies, or orders today?</span></div>
+      </div>
+      <div class="p-2.5 border-t bg-white flex gap-1.5">
+        <input id="attachedAiInput" type="text" onkeydown="if(event.key==='Enter') sendAttachedAi()" placeholder="Ask about products, prices, delivery..." class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+        <button type="button" onclick="sendAttachedAi()" class="px-3.5 py-2 rounded-xl bg-mbgGold-400 hover:bg-mbgGold-300 text-mbgBlue-950 font-black text-xs cursor-pointer">Send</button>
+      </div>
+    </div>
+    <button type="button" onclick="toggleAiDrawer()" class="px-4 py-3 rounded-full bg-mbgBlue-950 hover:bg-mbgBlue-900 text-mbgGold-300 border-2 border-mbgGold-400 font-black text-xs shadow-2xl flex items-center gap-2 cursor-pointer">
+      <span id="attachedAiGlyph" class="inline-flex items-center justify-center">&#10022;</span>
+      <span id="attachedAiBtnLabel">MBG AI</span>
+    </button>
+  </div>
+
+  <!-- ENTRY GATE SCREEN -->
+  <section id="entryGateScreen" class="hidden flex-1 bg-gradient-to-br from-mbgBlue-950 via-mbgBlue-900 to-mbgBlue-800 text-white p-3 sm:p-6">
+    <div class="w-full max-w-[1440px] mx-auto flex flex-col lg:flex-row gap-4 items-stretch">
+      <!-- 2.5/4 (62.5%): Featured Showcase + Auth -->
+      <div class="w-full lg:w-[62.5%] bg-white text-slate-900 rounded-3xl shadow-2xl border-2 border-mbgGold-400 overflow-hidden grid grid-cols-1 md:grid-cols-12">
+        <div class="md:col-span-5 bg-mbgBlue-950 text-white p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div onclick="handleLogoTap()" class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+              <div class="w-10 h-10 rounded-xl bg-mbgBlue-900 border-2 border-mbgGold-400 flex items-center justify-center font-black text-mbgGold-400 text-base">MBG</div>
+              <div>
+                <div class="font-serif text-xl font-bold leading-none">Mizi Business Group</div>
+                <div class="text-[9px] font-black uppercase tracking-widest text-mbgGold-300 mt-0.5">Poultry &bull; Incubators &bull; Auto Tools</div>
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-white/10 border border-white/15 p-3.5 space-y-2.5">
+              <div class="flex items-center justify-between text-[9px] font-black uppercase tracking-wider text-mbgGold-300">
+                <span><i class="fas fa-bolt mr-1"></i>Featured</span>
+                <span id="gateSlideCounter">1 / 4</span>
+              </div>
+              <div id="gateSliderCard" class="mbg-slide-animate space-y-2">
+                <img id="gateSlideImg" src="" alt="Featured product" class="hidden w-full h-28 object-cover rounded-xl border border-white/20" />
+                <div class="flex items-center justify-between gap-2">
+                  <span id="gateSlideCategory" class="px-2 py-0.5 rounded-full bg-mbgGold-400 text-mbgBlue-950 text-[9px] font-black uppercase">Incubators</span>
+                  <span id="gateSlideCondition" class="px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-200 text-[9px] font-black uppercase">NEW</span>
+                </div>
+                <h3 id="gateSlideTitle" class="font-serif text-lg font-bold text-white leading-snug">Loading...</h3>
+                <p id="gateSlideSpecs" class="text-[11px] text-mbgBlue-100 line-clamp-2"></p>
+                <div class="flex items-center justify-between pt-2 border-t border-white/15">
+                  <div>
+                    <div class="text-[9px] text-blue-200 uppercase">Price</div>
+                    <div id="gateSlidePrice" class="text-sm font-black text-mbgGold-300">&mdash;</div>
+                  </div>
+                  <div class="text-right">
+                    <div class="text-[9px] text-blue-200 uppercase">Location</div>
+                    <div id="gateSlideLocation" class="text-[11px] font-bold text-white"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-center justify-between pt-1">
+                <button type="button" onclick="prevGateSlide()" class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-[10px] font-bold cursor-pointer"><i class="fas fa-chevron-left mr-1"></i>Prev</button>
+                <div id="gateSliderDots" class="flex items-center gap-1"></div>
+                <button type="button" onclick="nextGateSlide()" class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-[10px] font-bold cursor-pointer">Next<i class="fas fa-chevron-right ml-1"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-white/10 border border-white/15 p-3 text-[10px] space-y-1 text-mbgBlue-100">
+            <div><i class="fas fa-globe text-mbgGold-400 mr-1.5"></i> International languages &amp; currencies</div>
+            <div><i class="fas fa-clock text-mbgGold-400 mr-1.5"></i> Cart items remain for <strong>2 hours</strong></div>
+            <div><i class="fas fa-truck text-mbgGold-400 mr-1.5"></i> Free Delivery: <strong id="gateDeliveryHint"></strong></div>
+          </div>
+        </div>
+
+        <div class="md:col-span-7 p-5 sm:p-7 space-y-4 flex flex-col justify-center">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <p class="text-[10px] font-black uppercase tracking-widest text-mbgBlue-800">Account Access</p>
+            <div class="flex items-center gap-1.5">
+              <select id="gateLangSelect" onchange="setInternationalLanguage(this.value)" aria-label="Language" class="px-2 py-1 rounded-lg border border-slate-300 bg-slate-50 text-[11px] font-bold cursor-pointer">
+                <option value="en">English</option>
+                <option value="rw">Kinyarwanda</option>
+                <option value="fr">Fran&ccedil;ais</option>
+                <option value="sw">Kiswahili</option>
+                <option value="es">Espa&ntilde;ol</option>
+                <option value="ar">&#1575;&#1604;&#1593;&#1585;&#1576;&#1610;&#1577;</option>
+              </select>
+              <select id="gateCurrSelect" onchange="setInternationalCurrency(this.value)" aria-label="Currency" class="px-2 py-1 rounded-lg border border-amber-300 bg-amber-50 text-[11px] font-bold text-amber-950 cursor-pointer">
+                <option value="USD">USD ($)</option>
+                <option value="RWF">RWF</option>
+                <option value="EUR">EUR (&euro;)</option>
+                <option value="GBP">GBP (&pound;)</option>
+                <option value="KES">KES</option>
+                <option value="UGX">UGX</option>
+                <option value="TZS">TZS</option>
+                <option value="ZAR">ZAR</option>
+                <option value="AED">AED</option>
+              </select>
+            </div>
+          </div>
+
+          <h1 id="gateFormTitle" class="font-serif text-2xl sm:text-3xl font-bold text-mbgBlue-950">Sign In or Create Account</h1>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" id="gateRoleCustomerBtn" onclick="selectGateRole('customer')" class="p-3 rounded-2xl border-2 border-mbgBlue-900 bg-mbgBlue-50 text-left cursor-pointer">
+              <div class="font-black text-xs text-mbgBlue-950"><i class="fas fa-shopping-bag mr-1.5"></i>Customer</div>
+              <div class="text-[10px] text-slate-600">Shop, split checkout &amp; PDF receipts.</div>
+            </button>
+            <button type="button" id="gateRoleAdvertiserBtn" onclick="selectGateRole('advertiser')" class="p-3 rounded-2xl border-2 border-slate-200 bg-white text-left cursor-pointer">
+              <div class="font-black text-xs text-mbgBlue-950"><i class="fas fa-bullhorn mr-1.5 text-amber-600"></i>Advertiser</div>
+              <div class="text-[10px] text-slate-600">KYC, contract &amp; 30-day commission.</div>
+            </button>
+          </div>
+
+          <form onsubmit="event.preventDefault(); handleGateAuth();" class="space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <input id="gateEmailInput" type="email" required maxlength="120" oninput="startLoginLockCountdown(this.value)" onblur="startLoginLockCountdown(this.value)" placeholder="Email address *" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-xs font-semibold" />
+              <input id="gatePasswordInput" type="password" required minlength="6" maxlength="128" placeholder="Password (min 6 chars) *" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-xs" />
+            </div>
+            <div id="gateSignupFields" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <input id="gateNameInput" type="text" maxlength="100" placeholder="Full Legal Name *" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-xs" />
+              <input id="gatePhoneInput" type="tel" maxlength="30" placeholder="Phone (+250...) *" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-xs" />
+              <input id="gateDistrictInput" type="text" maxlength="60" placeholder="City / District *" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-xs" />
+            </div>
+            <div id="gateErrorBox" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3 py-2 text-xs font-bold text-rose-700"></div>
+            <div id="gateSuccessBox" class="hidden rounded-xl bg-emerald-50 border border-emerald-200 px-3 py-2 text-xs font-bold text-emerald-800"></div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="submit" id="gateSubmitBtn" class="flex-1 bg-mbgBlue-900 hover:bg-mbgBlue-800 text-mbgGold-300 font-black py-2.5 px-4 rounded-xl text-xs cursor-pointer">Sign In</button>
+              <button type="button" onclick="toggleGateSignupMode()" id="gateToggleModeBtn" class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold py-2.5 px-3 rounded-xl text-xs cursor-pointer">Create Account</button>
+              <button type="button" onclick="openModal('forgotPasswordModal')" id="gateForgotBtn" class="bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-300 font-bold py-2.5 px-3 rounded-xl text-xs cursor-pointer">Forgot Password</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- 1.5/4 (37.5%): Public Products Preview -->
+      <aside class="w-full lg:w-[37.5%] bg-white text-slate-900 rounded-3xl shadow-2xl border-2 border-mbgBlue-200 p-5 flex flex-col max-h-[620px] lg:max-h-none">
+        <div class="flex items-center justify-between border-b-2 border-mbgBlue-100 pb-3 mb-3">
+          <div>
+            <span class="text-[9px] font-black uppercase bg-mbgBlue-900 text-mbgGold-300 px-2 py-0.5 rounded-full">MBG Global</span>
+            <h2 id="gatePreviewHeading" class="font-serif text-xl font-bold text-mbgBlue-950 mt-1">Available Products</h2>
+          </div>
+          <button type="button" onclick="enterStorefront('customer')" id="gateShopBtn" class="px-3 py-1.5 rounded-xl bg-mbgGold-400 hover:bg-mbgGold-300 text-mbgBlue-950 font-black text-[10px] cursor-pointer">Browse Storefront</button>
+        </div>
+        <div id="gateProductsPreviewList" class="flex-1 overflow-y-auto space-y-2.5 pr-1 text-xs"></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- MAIN APP SHELL -->
+  <div id="mainAppShell" class="flex-1 flex flex-col">
+    <div id="broadcastAlertBanner" class="hidden bg-amber-500 text-slate-950 border-b-2 border-slate-900 px-4 py-2">
+      <div class="max-w-7xl mx-auto flex items-center justify-between gap-3 text-xs font-extrabold">
+        <div><span class="bg-slate-950 text-amber-300 px-2 py-0.5 rounded-full text-[10px] uppercase mr-2">ADMIN NOTICE</span><span id="broadcastAlertText"></span></div>
+        <button type="button" onclick="dismissBroadcastBanner()" class="bg-slate-950/15 px-2 py-0.5 rounded cursor-pointer">&#10005;</button>
+      </div>
+    </div>
+
+    <!-- Top Delivery Banner -->
+    <div class="bg-mbgBlue-900 text-white text-xs py-2 px-4 border-b border-mbgBlue-700">
+      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-1 text-center">
+        <div class="font-bold">
+          <span class="bg-mbgGold-400 text-mbgBlue-950 px-2 py-0.5 rounded-full text-[10px] font-black uppercase mr-1.5">DELIVERY</span>
+          <span id="topBannerTextEl"></span>
+        </div>
+        <a href="https://wa.me/250795686996" target="_blank" rel="noopener noreferrer" class="text-mbgGold-300 font-semibold">WhatsApp: +250 795 686 996</a>
+      </div>
+    </div>
+
+    <!-- Header with Language & Currency Selectors -->
+    <header class="sticky top-10 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div onclick="handleLogoTap()" class="flex items-center gap-3 cursor-pointer select-none">
+          <div class="w-10 h-10 rounded-xl bg-mbgBlue-900 border-2 border-mbgGold-400 flex items-center justify-center overflow-hidden">
+            <img id="brandLogoImg" src="" alt="Logo" class="hidden w-full h-full object-cover" />
+            <span id="brandLogoFallbackText" class="text-mbgGold-400 font-black text-sm">MBG</span>
+          </div>
+          <div>
+            <div id="siteBrandTitleEl" class="font-serif text-xl font-bold leading-none text-mbgBlue-950">Mizi Business Group</div>
+            <p id="siteBrandSubtitleEl" class="text-[11px] text-slate-600">Poultry &bull; Incubators &bull; Auto Tools</p>
+          </div>
+        </div>
+
+        <nav class="flex flex-wrap items-center gap-1.5 text-xs">
+          <span id="activeUserPill" class="px-2.5 py-1.5 rounded-xl bg-slate-100 text-slate-800 font-bold border">PREVIEW: Guest</span>
+          <button type="button" onclick="openProfileModal()" class="px-3 py-2 rounded-xl font-extrabold bg-indigo-50 border border-indigo-200 text-indigo-900 cursor-pointer"><i class="fas fa-user-circle mr-1"></i>Profile</button>
+          <button type="button" onclick="enterStorefront('customer')" id="navProductsBtn" class="px-3 py-2 rounded-xl font-extrabold bg-mbgBlue-900 text-white cursor-pointer">Products</button>
+          <button type="button" id="navAdvertiserBtn" onclick="enterStorefront('advertiser')" class="px-3 py-2 rounded-xl font-extrabold bg-mbgGold-300 text-mbgBlue-950 cursor-pointer">Advertiser</button>
+          <button type="button" onclick="openModal('wishlistModal')" class="px-3 py-2 rounded-xl font-bold bg-rose-50 border border-rose-200 text-rose-700 cursor-pointer">Wishlist (<span id="wishlistCountBadge">0</span>)</button>
+          <button type="button" id="navStaffPanelBtn" onclick="openStaffPanelModal()" class="hidden px-3 py-2 rounded-xl font-black bg-emerald-700 text-white cursor-pointer">Staff Panel</button>
+          <button type="button" id="navAdminPanelBtn" onclick="openAdminStudio()" class="px-3 py-2 rounded-xl font-black bg-slate-900 text-mbgGold-300 cursor-pointer">Admin Studio <span id="navAdminAlertBadge" class="hidden ml-1 px-1.5 py-0.5 rounded-full bg-rose-600 text-white text-[9px]">0</span></button>
+          <button type="button" onclick="openModal('ordersModal')" id="navOrdersBtn" class="px-3 py-2 rounded-xl font-bold border border-slate-300 cursor-pointer">My Orders</button>
+          <button type="button" onclick="openModal('customerChatModal')" id="navChatBtn" class="px-3 py-2 rounded-xl font-bold bg-emerald-50 border border-emerald-200 text-emerald-900 cursor-pointer">Chat &amp; Facture</button>
+          <button type="button" onclick="openModal('cartModal')" class="px-3 py-2 rounded-xl font-extrabold bg-mbgGold-400 text-mbgBlue-950 cursor-pointer">Cart (<span id="cartCountBadge">0</span>)</button>
+
+          <select id="intlLangSelect" onchange="setInternationalLanguage(this.value)" aria-label="Language" class="px-2.5 py-2 rounded-xl font-extrabold bg-mbgBlue-50 border border-mbgBlue-200 text-mbgBlue-950 text-xs cursor-pointer">
+            <option value="en">English</option>
+            <option value="rw">Kinyarwanda</option>
+            <option value="fr">Fran&ccedil;ais</option>
+            <option value="sw">Kiswahili</option>
+            <option value="es">Espa&ntilde;ol</option>
+            <option value="ar">&#1575;&#1604;&#1593;&#1585;&#1576;&#1610;&#1577;</option>
+          </select>
+          <select id="intlCurrSelect" onchange="setInternationalCurrency(this.value)" aria-label="Currency" class="px-2.5 py-2 rounded-xl font-extrabold bg-amber-50 border border-amber-300 text-amber-950 text-xs cursor-pointer">
+            <option value="USD">USD ($)</option>
+            <option value="RWF">RWF (Frw)</option>
+            <option value="EUR">EUR (&euro;)</option>
+            <option value="GBP">GBP (&pound;)</option>
+            <option value="KES">KES (KSh)</option>
+            <option value="UGX">UGX (USh)</option>
+            <option value="TZS">TZS (TSh)</option>
+            <option value="ZAR">ZAR (R)</option>
+            <option value="AED">AED (د.إ)</option>
+          </select>
+          <button type="button" onclick="showEntryGate()" id="navSignOutBtn" class="px-3 py-2 rounded-xl font-bold bg-rose-50 border border-rose-200 text-rose-700 cursor-pointer">Sign Out</button>
+        </nav>
+      </div>
+    </header>
+
+    <div id="customButtonsBar" class="max-w-7xl w-full mx-auto px-4 sm:px-6 pt-3 flex flex-wrap gap-2 empty:hidden"></div>
+    <div id="customPagesNavBar" class="max-w-7xl w-full mx-auto px-4 sm:px-6 pt-2 flex flex-wrap gap-2 empty:hidden"></div>
+
+    <section id="customPublishedPageViewer" class="hidden max-w-7xl w-full mx-auto px-4 sm:px-6 py-4 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 bg-mbgBlue-50 border-2 border-mbgBlue-200 rounded-2xl px-4 py-3">
+        <div>
+          <span class="text-[10px] font-black uppercase bg-mbgBlue-900 text-mbgGold-300 px-2 py-0.5 rounded-full">Custom Page</span>
+          <h2 id="customPageViewerTitle" class="font-serif text-2xl font-bold text-mbgBlue-950 mt-1"></h2>
+          <p id="customPageViewerInstructions" class="text-[11px] text-slate-600"></p>
+        </div>
+        <button type="button" onclick="closeCustomPageViewer()" class="px-3.5 py-2 rounded-xl bg-white border border-slate-300 text-xs font-bold cursor-pointer">Back to Products</button>
+      </div>
+      <iframe id="customPageViewerFrame" sandbox="allow-scripts" class="w-full min-h-[520px] rounded-2xl border-2 border-slate-200 bg-white shadow-sm"></iframe>
+    </section>
+
+    <!-- CUSTOMER MARKETPLACE -->
+    <main id="customerPortalSection" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+      <section id="heroSectionEl" class="rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-mbgBlue-900 via-mbgBlue-800 to-mbgBlue-700 text-white space-y-4 anim-rise">
+        <div class="inline-flex items-center gap-2 bg-mbgGold-400/20 border border-mbgGold-400/60 text-mbgGold-300 px-3.5 py-1 rounded-full text-xs font-extrabold">
+          <span id="heroBadgeTextEl"></span>
+        </div>
+        <h1 id="heroTitleTextEl" class="font-serif text-3xl sm:text-5xl font-bold leading-tight">Global Products Marketplace — Organized by Category</h1>
+        <p id="heroSubtitleTextEl" class="text-xs sm:text-sm text-blue-100 max-w-2xl">Filter products by specifications, price range, condition (New or Used), and location worldwide.</p>
+        <div id="categoryChips" class="flex flex-wrap gap-2 pt-1"></div>
+      </section>
+
+      <!-- Smart Filters -->
+      <section class="rounded-2xl border-2 border-mbgBlue-100 bg-mbgBlue-50/70 p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="font-serif text-xl font-bold text-mbgBlue-950"><i class="fas fa-filter text-mbgBlue-700 mr-1.5"></i>Smart Marketplace Filters</h2>
+          <button type="button" onclick="resetCatalogFilters()" class="px-3 py-1 rounded-lg bg-white border border-slate-300 text-[11px] font-bold text-slate-700 cursor-pointer">Reset Filters</button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5 text-xs">
+          <input id="catalogSearch" type="search" oninput="renderCatalog()" placeholder="Search title or keyword..." class="px-3 py-2 rounded-xl border border-slate-300 bg-white lg:col-span-2" />
+          <input id="filterSpecs" type="text" oninput="renderCatalog()" placeholder="Specs (e.g. 528 eggs, 12V, Solar)" class="px-3 py-2 rounded-xl border border-slate-300 bg-white" />
+          <select id="filterCondition" onchange="renderCatalog()" class="px-3 py-2 rounded-xl border border-slate-300 bg-white font-bold">
+            <option value="ALL">All Conditions (New/Used)</option>
+            <option value="NEW">New Only</option>
+            <option value="USED">Used Only</option>
+          </select>
+          <input id="filterLocation" type="text" oninput="renderCatalog()" placeholder="Near you (City / District)" class="px-3 py-2 rounded-xl border border-slate-300 bg-white" />
+          <button type="button" onclick="useNearMeLocation()" class="px-3 py-2 rounded-xl bg-mbgBlue-900 text-mbgGold-300 font-black cursor-pointer"><i class="fas fa-location-arrow mr-1"></i>Near Me</button>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+          <input id="filterMinPrice" type="number" min="0" oninput="renderCatalog()" placeholder="Min Price (RWF base)" class="px-3 py-2 rounded-xl border border-slate-300 bg-white" />
+          <input id="filterMaxPrice" type="number" min="0" oninput="renderCatalog()" placeholder="Max Price (RWF base)" class="px-3 py-2 rounded-xl border border-slate-300 bg-white" />
+          <select id="filterSortBy" onchange="renderCatalog()" class="px-3 py-2 rounded-xl border border-slate-300 bg-white font-bold col-span-2">
+            <option value="CATEGORY">Group by Category (No Mixing)</option>
+            <option value="PRICE_ASC">Price: Low to High</option>
+            <option value="PRICE_DESC">Price: High to Low</option>
+            <option value="NEWEST">Newest Listed</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Category-Grouped Products -->
+      <section class="space-y-6">
+        <div class="flex items-center justify-between">
+          <h2 id="catalogHeadingEl" class="font-serif text-3xl font-bold text-mbgBlue-950">Products by Category</h2>
+          <span id="catalogResultCount" class="text-xs font-bold text-slate-600 bg-slate-100 px-3 py-1 rounded-full">0 products</span>
+        </div>
+        <div id="catalogGrid" class="space-y-8"></div>
+      </section>
+
+      <section id="homeSocialSection" class="hidden bg-white/95 border border-mbgBlue-200 rounded-2xl p-5">
+        <h3 class="font-serif text-xl font-bold text-mbgBlue-950 mb-3">Connect With Us</h3>
+        <div id="homeSocialLinks" class="flex flex-wrap gap-2.5"></div>
+      </section>
+
+      <section id="publishedLocationSection" class="hidden bg-white rounded-2xl border-2 border-mbgBlue-200 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="text-[10px] font-black uppercase bg-mbgBlue-900 text-mbgGold-300 px-2.5 py-0.5 rounded-full">Official Location</span>
+          <h3 id="pubLocationTitle" class="font-serif text-2xl font-bold text-mbgBlue-950 mt-1"></h3>
+          <p id="pubLocationAddress" class="text-xs text-slate-700 font-semibold"></p>
+          <p id="pubLocationHours" class="text-xs text-slate-500"></p>
+        </div>
+        <a id="pubLocationMapBtn" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-mbgBlue-900 text-white font-black text-xs shrink-0">Open Google Maps</a>
+      </section>
+    </main>
+
+    <!-- ADVERTISER PORTAL -->
+    <section id="advertiserPortalSection" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+      <div class="rounded-3xl border bg-white p-6 space-y-6 shadow-sm">
+        <div id="advPendingLockScreen" class="hidden rounded-3xl border-2 border-rose-300 bg-rose-50/70 p-6 sm:p-8 text-center space-y-4 mb-6">
+          <div class="w-16 h-16 mx-auto rounded-full bg-rose-100 border-2 border-rose-400 flex items-center justify-center text-rose-700 text-2xl"><i class="fas fa-user-lock"></i></div>
+          <h2 class="font-serif text-3xl font-bold text-mbgBlue-950">Advertiser KYC Confirmation Required</h2>
+          <p class="text-xs sm:text-sm text-slate-700 max-w-xl mx-auto">Submit your KYC details &amp; PDF, sign the contract with screenshot + telemetry, and await Admin verification. Use the Live Preview switcher or Admin Studio to preview unlocked controls.</p>
+          <div class="flex flex-wrap justify-center gap-3 pt-2">
+            <button type="button" onclick="openProfileModal()" class="px-5 py-2.5 rounded-xl bg-mbgBlue-900 text-mbgGold-300 font-black text-xs cursor-pointer"><i class="fas fa-file-upload mr-1.5"></i>1. Submit Info &amp; PDF</button>
+            <button type="button" onclick="openContractModal()" class="px-5 py-2.5 rounded-xl bg-amber-500 text-mbgBlue-950 font-black text-xs cursor-pointer"><i class="fas fa-file-signature mr-1.5"></i>2. Sign Contract</button>
+            <button type="button" onclick="previewUnlockAdvertiser()" class="px-5 py-2.5 rounded-xl bg-emerald-700 text-white font-black text-xs cursor-pointer"><i class="fas fa-eye mr-1.5"></i>Preview Unlocked Workspace</button>
+          </div>
+          <p id="advLockStatusDetail" class="text-[11px] font-bold text-rose-800"></p>
+        </div>
+
+        <div id="advUnlockedWorkspace" class="space-y-6">
+          <div id="advBillingBanner" class="rounded-2xl border-2 border-mbgBlue-200 bg-mbgBlue-50 p-4 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs"></div>
+
+          <div id="advCommissionCheckerCard" class="rounded-2xl border-2 border-amber-300 bg-amber-50/70 p-4 space-y-3 text-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="font-serif text-xl font-bold text-mbgBlue-950"><i class="fas fa-calculator text-amber-700 mr-1.5"></i>30-Day Commission Checker &amp; Post-Payment Verification</h3>
+                <p class="text-[11px] text-slate-600">Check exact commission counted on the site, your 30-day deadline, and verify after direct payment.</p>
+              </div>
+              <button type="button" onclick="renderAdvertiserCommissionChecker()" class="px-3.5 py-2 rounded-xl bg-mbgBlue-900 text-mbgGold-300 font-black cursor-pointer"><i class="fas fa-sync-alt mr-1"></i>Check Commission Due</button>
+            </div>
+            <div id="advCommissionCheckerBody" class="grid grid-cols-1 sm:grid-cols-4 gap-2.5"></div>
+            <div class="flex flex-wrap gap-2 items-center">
+              <input id="advCommissionTxInput" type="text" placeholder="Enter direct payment Transaction ID / MoMo Ref *" class="flex-1 min-w-[200px] px-3 py-2 rounded-xl border bg-white font-mono" />
+              <button type="button" onclick="submitAdvertiserCommissionPayment()" class="px-4 py-2 rounded-xl bg-emerald-700 text-white font-black cursor-pointer">Submit Direct Payment &amp; Verify</button>
+            </div>
+            <div id="advCommissionVerifyResult" class="hidden rounded-xl border p-2.5 font-bold"></div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b pb-4">
+            <div>
+              <span class="text-[10px] font-black uppercase bg-mbgGold-300 text-mbgBlue-950 px-2.5 py-0.5 rounded-full">Advertiser Workspace</span>
+              <h2 class="font-serif text-3xl font-bold text-mbgBlue-950 mt-1">Advertiser Panel &amp; Own Stock</h2>
+              <p id="advIdentityBanner" class="text-xs text-slate-600"></p>
+            </div>
+            <div id="advStatusBadge" class="px-4 py-2 rounded-2xl text-xs font-black border"></div>
+          </div>
+
+          <div class="rounded-2xl p-5 border-2 border-indigo-200 bg-indigo-50/50 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 class="font-serif text-xl font-bold text-mbgBlue-950">Anti-Scam KYC &amp; 30-Day Security Checkup</h3>
+                <p id="advKycSummaryText" class="text-xs text-slate-700"></p>
+              </div>
+              <button type="button" onclick="openProfileModal()" class="px-4 py-2 rounded-xl bg-indigo-700 text-white font-black text-xs cursor-pointer">Open Profile &amp; Submit KYC</button>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border-2 border-mbgBlue-200 bg-mbgBlue-50/50 p-5 space-y-3">
+            <h3 class="font-serif text-xl font-bold text-mbgBlue-950"><i class="fas fa-folder-plus text-mbgBlue-700 mr-1.5"></i>Manage Product Categories</h3>
+            <div class="flex flex-wrap gap-2">
+              <input id="advNewCategoryInput" type="text" placeholder="New category name (e.g. Solar Pumps, Brakes)" class="flex-1 min-w-[200px] px-3 py-2 rounded-xl bg-white border text-xs" />
+              <button type="button" onclick="addProductCategory('advNewCategoryInput')" class="px-4 py-2 rounded-xl bg-mbgBlue-900 text-mbgGold-300 font-black text-xs cursor-pointer">+ Add Category</button>
+            </div>
+            <div id="advCategoryList" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <div class="rounded-2xl border bg-slate-50 p-5 space-y-3">
+            <h3 class="font-serif text-xl font-bold text-mbgBlue-950">My Stock (+7% Commission)</h3>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+              <input id="advTitle" type="text" placeholder="Product Title *" class="px-3 py-2 rounded-xl bg-white border text-xs" />
+              <select id="advCategory" class="px-3 py-2 rounded-xl bg-white border text-xs font-bold"></select>
+              <input id="advBasePrice" type="number" min="100" oninput="updateAdvCommissionPreview()" placeholder="Base Price (RWF) *" class="px-3 py-2 rounded-xl bg-white border text-xs font-bold" />
+              <input id="advStockQty" type="number" min="0" value="10" class="px-3 py-2 rounded-xl bg-white border text-xs font-bold" />
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+              <select id="advCondition" class="px-3 py-2 rounded-xl bg-white border text-xs font-bold">
+                <option value="NEW">Condition: New</option>
+                <option value="USED">Condition: Used</option>
+              </select>
+              <input id="advSpecs" type="text" placeholder="Specs (size, watts, model...)" class="px-3 py-2 rounded-xl bg-white border text-xs" />
+              <input id="advLocation" type="text" placeholder="Item Location (e.g. Remera, Kigali)" class="px-3 py-2 rounded-xl bg-white border text-xs" />
+              <input id="advDesc" type="text" placeholder="Description" class="px-3 py-2 rounded-xl bg-white border text-xs" />
+            </div>
+            <div class="rounded-xl border bg-white p-3 space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <label class="font-black text-[11px] text-mbgBlue-950"><i class="fas fa-images mr-1 text-mbgBlue-700"></i>Product Photos (up to 3)</label>
+                <input id="advProdPhotosInput" type="file" accept="image/*" multiple onchange="handleProductPhotosSelect(event, 'adv')" class="text-[11px]" />
+              </div>
+              <div id="advProdPhotoPreviews" class="flex flex-wrap gap-2"></div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div id="advCommissionPreview" class="px-3 py-2 rounded-xl bg-mbgGold-100 border border-mbgGold-400 text-xs font-black text-mbgBlue-950 flex items-center">Listed (+7%): 0 RWF</div>
+              <button type="button" onclick="addAdvertiserOwnProduct()" class="px-4 py-2 rounded-xl bg-mbgBlue-900 text-mbgGold-300 font-black text-xs cursor-pointer">+ Add to Stock</button>
+            </div>
+            <div id="advOwnStockList" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
+          </div>
+
+          <div class="rounded-2xl border-2 border-amber-200 bg-amber-50/40 p-5 space-y-3">
+            <h3 class="font-serif text-xl font-bold text-mbgBlue-950">My Payment Methods</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <input id="advPmName" type="text" placeholder="Method (MTN MoMo / Airtel / Bank)" class="px-3 py-2 rounded-xl bg-white border text-xs" />
+              <input id="advPmCode" type="text" placeholder="Account / MoMo Code *" class="px-3 py-2 rounded-xl bg-white border text-xs font-mono" />
+              <button type="button" onclick="addAdvertiserPaymentMethod()" class="px-4 py-2 rounded-xl bg-emerald-700 text-white font-black text-xs cursor-pointer">+ Save Payment Method</button>
+            </div>
+            <div id="advPaymentMethodsList" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+          </div>
+
+          <div class="rounded-2xl border p-5 space-y-3">
+            <h3 class="font-serif text-xl font-bold text-mbgBlue-950">My Installment Orders</h3>
+            <div id="advMyOrdersList" class="space-y-2 text-xs"></div>
+          </div>
+
+          <div class="rounded-2xl border p-5 space-y-3">
+            <div class="flex justify-between items-center">
+              <h3 class="font-serif text-xl font-bold text-mbgBlue-950">My Private Customer Chats</h3>
+              <span id="advChatGateBadge" class="text-[10px] font-black uppercase px-2.5 py-1 rounded-full"></span>
+            </div>
+            <div id="advChatLockedNotice" class="hidden rounded-xl bg-rose-50 border border-rose-200 p-4 text-xs text-rose-800 font-bold">Chats are locked until your Advertiser KYC is Confirmed by Admin.</div>
+            <div id="advChatUnlockedArea" class="space-y-3">
+              <select id="advChatCustomerSelect" onchange="renderAdvertiserChats()" class="px-3 py-1.5 rounded-xl border bg-white font-bold text-xs"></select>
+              <div id="advChatBox" class="rounded-xl bg-slate-50 border p-3 h-48 overflow-y-auto text-xs space-y-2"></div>
+              <div class="flex gap-2">
+                <input id="advChatInput" type="text" onkeydown="if(event.key==='Enter') sendAdvChat()" placeholder="Reply privately..." class="flex-1 px-3 py-2 rounded-xl border text-xs" />
+                <button type="button" onclick="sendAdvChat()" class="px-4 py-2 rounded-xl bg-mbgGold-400 text-mbgBlue-950 font-black text-xs cursor-pointer">Send</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer id="mainFooterEl" class="bg-mbgBlue-950 text-white border-t-4 border-mbgGold-400 mt-auto">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs">
+        <div id="footerSubtitleEl">Mizi Business Group &bull; Kigali, Rwanda &bull; Global Marketplace</div>
+        <a id="footerWhatsAppBtn" href="https://wa.me/250795686996" target="_blank" rel="noopener noreferrer" class="bg-emerald-600 text-white font-black px-4 py-2 rounded-xl">WhatsApp: +250 795 686 996</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- FORGOT PASSWORD MODAL -->
+  <div id="forgotPasswordModal" class="fixed inset-0 z-[150] hidden bg-slate-950/80 p-4 flex items-center justify-center">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 border-2 border-mbgGold-400 shadow-2xl space-y-4">
+      <div class="flex justify-between items-center border-b pb-3">
+        <div>
+          <h3 class="font-serif text-2xl font-bold text-mbgBlue-950">Reset Your Password</h3>
+          <p class="text-[11px] text-slate-500">Enter your account email to receive a reset link.</p>
+        </div>
+        <button type="button" onclick="closeModal('forgotPasswordModal')" class="px-3 py-1 rounded-lg bg-slate-100 text-xs font-bold cursor-pointer">Close</button>
+      </div>
+      <div class="space-y-3 text-xs">
+        <input id="forgotEmailInput" type="email" placeholder="Your registered email address *" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 font-semibold" />
+        <div id="forgotStatusBox" class="hidden rounded-xl p-2.5 text-xs font-bold border"></div>
+        <button type="button" onclick="sendGatePasswordReset()" class="w-full py-3 rounded-xl bg-mbgBlue-900 text-mbgGold-300 font-black cursor-pointer">Send Password Reset Link</button>
+        <div class="rounded-xl bg-amber-50 border border-amber-200 p-3 space-y-2">
+          <div class="font-bold text-amber-950">Need manual help?</div>
+          <a href="https://wa.me/250795686996?text=Hello%20MBG%20Admin%2C%20I%20need%20help%20resetting%20my%20password." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-emerald-600 text-white font-black text-[11px]"><i class="fab fa-whatsapp"></i>Contact Admin on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROFILE & KYC MODAL -->
+  <div id="profileModal" class="fixed inset-0 z-[140] hidden bg-slate-950/80 p-4 overflow-y-auto flex items-center justify-center">
+    <div class="bg-white rounded-3xl max-w-3xl w-full overflow-hidden border shadow-2xl">
+      <div class="bg-mbgBlue-950 text-white px-6 py-4 flex items-center justify-between">
+        <div><h3 class="font-serif text-2xl font-bold">My Profile &amp; Security</h3><p id="profileRoleSubtitle" class="text-[11px] text-mbgGold-300"></p></div>
+        <button type="button" onclick="closeModal('profileModal')" class="px-3 py-1.5 rounded-xl bg-white/15 text-xs font-bold cursor-pointer">Close</button>
+      </div>
+      <div class="p-6 space-y-5 max-h-[80vh] overflow-y-auto text-xs">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <input id="profFullName" type="text" placeholder="Full Legal Name *" class="px-3 py-2.5 rounded-xl border bg-slate-50" />
+          <input id="profPhone" type="tel" placeholder="Phone *" class="px-3 py-2.5 rounded-xl border bg-slate-50" />
+          <input id="profEmail" type="email" disabled class="px-3 py-2.5 rounded-xl border bg-slate-100" />
+          <input id="profAddress" type="text" placeholder="Address *" class="px-3 py-2.5 rounded-xl border bg-slate-50" />
+        </div>
+        <button type="button" onclick="savePersonalProfile()" class="px-5 py-2.5 rounded-xl bg-mbgBlue-900 text-mbgGold-300 font-black cursor-pointer">Save Profile</button>
+
+        <div id="profileAdvKycSection" class="rounded-2xl border-2 border-amber-400 bg-amber-50/50 p-5 space-y-4">
+          <h4 class="font-serif text-xl font-bold text-mbgBlue-950">Advertiser KYC &amp; Metadata Photos</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input id="kycTin" type="text" placeholder="TIN Number *" class="px-3 py-2 rounded-xl border bg-white font-mono" />
+            <input id="kycLegalId" type="text" placeholder="National ID / Passport *" class="px-3 py-2 rounded-xl border bg-white font-mono" />
+            <input id="kycBusinessName" type="text" placeholder="Business Name *" class="px-3 py-2 rounded-xl border bg-white" />
+            <input id="kycFullLocation" type="text" placeholder="Full Location *" class="px-3 py-2 rounded-xl border bg-white" />
+          </div>
+          <div class="flex gap-2">
+            <input id="kycLiveAddress" type="text" placeholder="Live Address / GPS *" class="flex-1 px-3 py-2 rounded-xl border bg-white font-mono" />
+            <button type="button" onclick="captureLiveGpsAddress()" class="px-4 py-2 rounded-xl bg-mbgBlue-900 text-mbgGold-300 font-black cursor-pointer">Capture GPS</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="rounded-xl border bg-white p-3 space-y-2">
+              <label class="block font-black text-[11px]">Photo 1 (ID Proof) *</label>
+              <input type="file" accept="image/*" onchange="handleKycPhotoUpload(event, 0)" class="text-[11px] w-full" />
+              <div id="kycPhotoPreview0" class="text-[10px] text-slate-600"></div>
+            </div>
+            <div class="rounded-xl border bg-white p-3 space-y-2">
+              <label class="block font-black text-[11px]">Photo 2 (Business Front) *</label>
+              <input type="file" accept="image/*" onchange="handleKycPhotoUpload(event, 1)" class="text-[11px] w-full" />
+              <div id="kycPhotoPreview1" class="text-[10px] text-slate-600"></div>
+            </div>
+          </div>
+          <div class="rounded-xl border-2 border-mbgBlue-200 bg-white p-3 space-y-1.5">
+            <label class="block font-black text-[11px] text-mbgBlue-950"><i class="fas fa-file-pdf text-rose-600 mr-1"></i>Personal Info / Registration PDF</label>
+            <input id="kycPdfInput" type="file" accept="application/pdf,.pdf" onchange="handleKycPdfUpload(event)" class="text-[11px] w-full" />
+            <div id="kycPdfPreview" class="text-[10px] text-slate-600"></div>
+          </div>
+          <button type="button" onclick="submitAdvertiserKyc()" class="w-full py-3 rounded-xl bg-emerald-700 text-white font-black cursor-pointer">Submit KYC</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CART, WISHLIST, ORDERS, CHAT, STAFF, CONTRACT, ADMIN MODALS -->
+  <div id="cartModal" class="fixed inset-0 z-[140] hidden bg-slate-950/75 p-4 overflow-y-auto flex items-center justify-center">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 border shadow-2xl space-y-4">
+      <div class="flex justify-between items-center border-b pb-3"><h3 class="font-serif text-2xl font-bold text-mbgBlue-950">Split Installment Checkout</h3><button type="button" onclick="closeModal('cartModal')" class="px-3 py-1 rounded-lg bg-slate-100 text-xs font-bold cursor-pointer">Close</button></div>
+      <div id="cartBox" class="space-y-3 text-xs max-h-64 overflow-y-auto"></div>
+      <div id="cartDeliveryPolicyBox" class="rounded-xl p-2.5 text-xs font-bold border"></div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+        <input id="orderFullName" type="text" placeholder="Full Name *" class="px-3 py-2 rounded-xl border" />
+        <input id="orderPhone" type="tel" placeholder="Phone (+250...) *" class="px-3 py-2 rounded-xl border" />
+        <input id="orderDistrict" type="text" placeholder="District / City *" class="px-3 py-2 rounded-xl border" />
+      </div>
+      <div class="flex justify-between font-black text-sm border-t pt-3"><span>Grand Total</span><span id="cartTotal">0 RWF</span></div>
+      <div class="rounded-xl border-2 border-mbgBlue-200 bg-mbgBlue-50/60 p-3 space-y-1.5 text-xs">
+        <label class="font-black text-mbgBlue-950 block"><i class="fas fa-receipt mr-1"></i>Payment Transaction ID (Required to mark order PAID) *</label>
+        <input id="orderTransactionIdInput" type="text" maxlength="80" placeholder="e.g. TX-20261220-88412 / MoMo Ref" class="w-full px-3 py-2 rounded-xl border bg-white font-mono" />
+      </div>
+      <label class="flex items-start gap-2 rounded-xl bg-amber-50 border border-amber-300 p-3 text-xs font-bold text-amber-950">
+        <input id="orderConfirmCheckbox" type="checkbox" class="mt-0.5 accent-mbgBlue-900" />
+        <span>I confirm my order details and understand seller identity is revealed upon payment. Orders under 10,000 RWF qualify for a 1% discount gift after submitting an electronic e-Facture to Admin.</span>
+      </label>
+      <button type="button" onclick="checkoutOrders()" class="w-full py-3 rounded-xl bg-emerald-600 text-white font-black text-xs cursor-pointer">Submit Split Orders &amp; Generate PDF Receipts</button>
+    </div>
+  </div>
+
+  <div id="wishlistModal" class="fixed inset-0 z-[140] hidden bg-slate-950/75 p-4 overflow-y-auto flex items-center justify-center">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 border shadow-2xl space-y-4">
+      <div class="flex justify-between items-center border-b pb-3"><h3 class="font-serif text-2xl font-bold text-mbgBlue-950">Wishlist (Admin Only)</h3><button type="button" onclick="closeModal('wishlistModal')" class="px-3 py-1 rounded-lg bg-slate-100 text-xs font-bold cursor-pointer">Close</button></div>
+      <div id="wishlistItemsBox" class="space-y-2 text-xs max-h-56 overflow-y-auto"></div>
+      <textarea id="wishlistNoteInput" rows="2" placeholder="Note for Admin..." class="w-full px-3 py-2 rounded-xl border text-xs"></textarea>
+      <button type="button" onclick="submitWishlistToAdmin()" class="w-full py-3 rounded-xl bg-mbgBlue-900 text-mbgGold-300 font-black text-xs cursor-pointer">Send Wishlist to Admin</button>
+    </div>
+  </div>
+
+  <div id="ordersModal" class="fixed inset-0 z-[140] hidden bg-slate-950/75 p-4 overflow-y-auto flex items-center justify-center">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 border shadow-2xl space-y-4">
+      <div class="flex justify-between items-center border-b pb-3"><h3 class="font-serif text-2xl font-bold text-mbgBlue-950">My Orders &amp; Fraud Protection</h3><button type="button" onclick="closeModal('ordersModal')" class="px-3 py-1 rounded-lg bg-slate-100 text-xs font-bold cursor-pointer">Close</button></div>
+      <div class="rounded-2xl border-2 border-emerald-200 bg-emerald-50/60 p-3.5 space-y-2 text-xs">
+        <div class="font-black text-emerald-950"><i class="fas fa-gift mr-1"></i>1% Discount Gift (Orders under 10,000 RWF base — e-Facture Required)</div>
+        <div class="flex flex-wrap gap-2">
+          <input id="efactureOrderIdInput" type="text" placeholder="Order ID (e.g. MBG-...)" class="px-3 py-1.5 rounded-xl border bg-white text-xs" />
+          <input id="efactureRefInput" type="text" placeholder="Electronic e-Facture / RRA Ref *" class="flex-1 min-w-[160px] px-3 py-1.5 rounded-xl border bg-white text-xs font-mono" />
+          <button type="button" onclick="submitCustomerEFacture()" class="px-3.5 py-1.5 rounded-xl bg-emerald-700 text-white font-black text-xs cursor-pointer">Submit e-Facture</button>
+        </div>
+      </div>
+      <div id="ordersBox" class="space-y-3 text-xs max-h-[65vh] overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <div id="customerChatModal" class="fixed inset-0 z-[140] hidden bg-slate-950/75 p-4 overflow-y-auto flex items-center justify-center">
+    <div class="bg-white rounded-3xl max-w-xl w-full p-6 border shadow-2xl space-y-4">
+      <div class="flex justify-between items-center border-b pb-3"><h3 class="font-serif text-2xl font-bold text-mbgBlue-950">Live Chat &amp; E-Facture</h3><button type="button" onclick="closeModal('customerChatModal')" class="px-3 py-1 rounded-lg bg-slate-100 text-xs font-bold cursor-pointer">Close</button></div>
+      <select id="custChatSellerSelect" onchange="renderCustomerChat()" class="w-full px-3 py-2 rounded-xl border bg-white font-bold text-xs"></select>
+      <div id="custChatMessages" class="h-60 overflow-y-auto space-y-2 bg-slate-50 p-3 rounded-2xl border text-xs"></div>
+      <div class="flex gap-2">
+        <input id="custChatInput" type="text" onkeydown="if(event.key==='Enter') sendCustomerChat()" placeholder="Message seller..." class="flex-1 px-3 py-2 rounded-xl border text-xs" />
+        <button type="button" onclick="sendCustomerChat()" class="px-4 py-2 rounded-xl bg-mbgBlue-900 text-mbgGold-300 font-black text-xs cursor-pointer">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="staffPanelModal" class="fixed inset-0 z-[140] hidden bg-slate-950/75 p-4 overflow-y-auto flex items-center justify-center">
+    <div class="bg-white rounded-3xl max-w-3xl w-full overflow-hidden border shadow-2xl">
+      <div class="bg-emerald-900 text-white px-6 py-4 flex justify-between items-center"><h3 class="font-serif text-2xl font-bold">Staff Panel</h3><button type="button" onclick="closeModal('staffPanelModal')" class="px-3 py-1 rounded-lg bg-white/15 text-xs font-bold cursor-pointer">Close</button></div>
+      <div id="staffOrdersList" class="p-6 space-y-2 max-h-[70vh] overflow-y-auto bg-slate-50 text-xs"></div>
+    </div>
+  </div>
+
+  <div id="contractAgreementModal" class="fixed inset-0 z-[170] hidden bg-slate-950/90 p-4 overflow-y-auto flex items-center justify-center">
+    <div class="bg-white rounded-3xl max-w-3xl w-full overflow-hidden border-2 border-mbgGold-400 shadow-2xl">
+      <div class="bg-mbgBlue-950 text-white px-6 py-4 flex justify-between items-center">
+        <div>
+          <span class="text-[10px] font-black uppercase text-mbgGold-300 tracking-widest">Legally Binding Agreement</span>
+          <h3 class="font-serif text-2xl font-bold">MBG Global Advertiser Contract Agreement</h3>
+        </div>
+        <button type="button" onclick="closeModal('contractAgreementModal')" class="px-3 py-1 rounded-lg bg-white/15 text-xs font-bold cursor-pointer">Close</button>
+      </div>
+      <div class="p-6 space-y-4 max-h-[82vh] overflow-y-auto text-xs text-slate-800">
+        <div class="rounded-2xl border-2 border-slate-300 bg-slate-50 p-4 max-h-56 overflow-y-auto space-y-2 leading-relaxed font-serif text-[13px]">
+          <p><strong>ANTI-FRAUD, 30-DAY COMMISSION &amp; CLOSURE CLAUSE:</strong></p>
+          <p>1. Sellers must not divert buyers off-platform or remove listed products without submitting a legal invoice copy to MBG Admin.</p>
+          <p>2. <strong>Class A</strong> accounts pay <strong>7% commission</strong> per sale; <strong>Class B</strong> accounts pay a fixed <strong>monthly subscription</strong>. Commission payment is due <strong>within every 30 days</strong>.</p>
+          <p>3. Signing requires a browser signature plus screenshot &amp; telemetry verification.</p>
+        </div>
+        <label class="flex items-start gap-2 font-bold text-slate-900 bg-amber-50 border border-amber-300 p-3 rounded-xl">
+          <input id="contractAgreeCheckbox" type="checkbox" onchange="refreshContractSubmitBtn()" class="mt-0.5 accent-mbgBlue-900" />
+          <span>I agree to the contract, anti-bypass rules, and mandatory screenshot + telemetry capture.</span>
+        </label>
+        <div class="space-y-1.5">
+          <div class="flex justify-between items-center">
+            <label class="font-black text-mbgBlue-950">1. Digital Signature *</label>
+            <button type="button" onclick="clearContractSignature()" class="text-[11px] font-bold text-rose-600 cursor-pointer">Clear Signature</button>
+          </div>
+          <canvas id="contractSigCanvas" width="600" height="130" class="w-full h-28 rounded-xl border-2 border-dashed border-mbgBlue-300 bg-white touch-none cursor-crosshair"></canvas>
+        </div>
+        <div class="rounded-xl border p-3 bg-slate-50 space-y-2">
+          <div class="font-black text-mbgBlue-950"><i class="fas fa-desktop mr-1"></i>2. Mandatory Screenshot &amp; Telemetry *</div>
+          <img id="contractScreenPreview" alt="Screenshot proof" class="hidden w-full h-36 object-cover rounded-lg border" />
+          <div id="contractScreenStatus" class="text-[11px] text-rose-700 font-bold">Not captured yet</div>
+          <div id="contractTelemetrySummary" class="text-[10px] font-mono text-slate-600">IP / GPS / Timestamp / Contact will be attached on capture.</div>
+        </div>
+        <div class="flex flex-wrap gap-2 pt-2">
+          <button type="button" onclick="captureContractScreenshotAndTelemetry()" class="flex-1 py-3 rounded-xl bg-mbgBlue-900 text-mbgGold-300 font-black cursor-pointer">Capture Screenshot + Telemetry</button>
+          <button type="button" id="submitContractBtn" disabled onclick="submitSignedContract()" class="flex-1 py-3 rounded-xl bg-emerald-700 disabled:bg-slate-300 disabled:text-slate-600 text-white font-black cursor-pointer">Sign &amp; Send to Admin</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN STUDIO MODAL -->
+  <div id="adminStudioModal" class="fixed inset-0 z-[150] hidden bg-slate-950/85 p-3 overflow-y-auto">
+    <div class="max-w-7xl mx-auto bg-white rounded-3xl border shadow-2xl overflow-hidden">
+      <div class="bg-mbgBlue-950 text-white px-5 py-4 flex flex-wrap items-center justify-between gap-2">
+        <h2 class="font-serif text-2xl font-bold text-mbgGold-300">MBG Admin Studio</h2>
+        <div class="flex flex-wrap gap-1.5 text-xs">
+          <button type="button" onclick="switchAdminTab('verification')" class="px-3 py-1.5 rounded-lg bg-mbgGold-400 text-mbgBlue-950 font-black cursor-pointer">KYC &amp; Cloud</button>
+          <button type="button" onclick="switchAdminTab('audit')" class="px-3 py-1.5 rounded-lg bg-amber-600 text-white font-black cursor-pointer">Audit (<span id="admAuditCount">0</span>)</button>
+          <button type="button" onclick="switchAdminTab('fraud')" class="px-3 py-1.5 rounded-lg bg-rose-600 text-white font-black cursor-pointer">Fraud (<span id="admFraudCount">0</span>)</button>
+          <button type="button" onclick="switchAdminTab('orders')" class="px-3 py-1.5 rounded-lg bg-white/10 text-white font-bold cursor-pointer">Orders (<span id="admOrdersCount">0</span>)</button>
+          <button type="button" onclick="switchAdminTab('wishlists')" class="px-3 py-1.5 rounded-lg bg-white/10 text-white font-bold cursor-pointer">Wishlists (<span id="admWishlistCount">0</span>)</button>
+          <button type="button" onclick="switchAdminTab('products')" class="px-3 py-1.5 rounded-lg bg-white/10 text-white font-bold cursor-pointer">Products &amp; Categories</button>
+          <button type="button" onclick="switchAdminTab('payments')" class="px-3 py-1.5 rounded-lg bg-white/10 text-white font-bold cursor-pointer">Payments</button>
+          <button type="button" onclick="switchAdminTab('socials')" class="px-3 py-1.5 rounded-lg bg-white/10 text-white font-bold cursor-pointer">Socials</button>
+          <button type="button" onclick="switchAdminTab('staff')" class="px-3 py-1.5 rounded-lg bg-white/10 text-white font-bold cursor-pointer">Staff</button>
+          <button type="button" onclick="switchAdminTab('layout')" class="px-3 py-1.5 rounded-lg bg-white/10 text-white font-bold cursor-pointer">Layout &amp; BG</button>
+          <button type="button" onclick="switchAdminTab('ops')" class="px-3 py-1.5 rounded-lg bg-white/10 text-white font-bold cursor-pointer">Broadcast &amp; Loc</button>
+          <button type="button" onclick="switchAdminTab('studio')" class="px-3 py-1.5 rounded-lg bg-mbgBlue-800 text-mbgGold-300 font-black cursor-pointer"><i class="fas fa-code mr-1"></i>Code &amp; Pages</button>
+          <button type="button" onclick="switchAdminTab('chatbot')" class="px-3 py-1.5 rounded-lg bg-emerald-700 text-white font-black cursor-pointer"><i class="fas fa-robot mr-1"></i>Chatbot API</button>
+          <button type="button" onclick="switchAdminTab('analytics')" class="px-3 py-1.5 rounded-lg bg-white/10 text-white font-bold cursor-pointer">3M Analytics</button>
+          <button type="button" onclick="closeModal('adminStudioModal')" class="px-3 py-1.5 rounded-lg bg-slate-700 text-white font-bold cursor-pointer">Close</button>
+        </div>
+      </div>
+
+      <div id="admTab-verification" class="p-5 space-y-3 text-xs max-h-[75vh] overflow-y-auto"><div id="adminVerificationList"></div></div>
+      <div id="admTab-audit" class="hidden p-5 space-y-4 text-xs max-h-[75vh] overflow-y-auto">
+        <div class="rounded-2xl border-2 border-mbgBlue-200 bg-mbgBlue-50/50 p-4 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="font-serif text-xl font-bold text-mbgBlue-950">Transaction ID &amp; Cost Audit Ledger</h4>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" onclick="exportAuditLedgerCsv()" class="px-3 py-1 rounded-lg bg-emerald-700 text-white font-black cursor-pointer"><i class="fas fa-file-csv mr-1"></i>Export CSV</button>
+              <button type="button" onclick="exportAuditLedgerPdf()" class="px-3 py-1 rounded-lg bg-rose-700 text-white font-black cursor-pointer"><i class="fas fa-file-pdf mr-1"></i>Export PDF</button>
+              <button type="button" onclick="renderAdminAuditLedger()" class="px-3 py-1 rounded-lg bg-mbgBlue-900 text-mbgGold-300 font-black cursor-pointer">Refresh</button>
+            </div>
+          </div>
+          <div id="adminTransactionLedgerList" class="space-y-2"></div>
+        </div>
+        <div id="adminAuditInboxList" class="space-y-2"></div>
+      </div>
+      <div id="admTab-fraud" class="hidden p-5 space-y-3 text-xs max-h-[75vh] overflow-y-auto"><div id="adminFraudInboxList"></div></div>
+      <div id="admTab-orders" class="hidden p-5 space-y-3 text-xs max-h-[75vh] overflow-y-auto"><div id="adminOrdersList"></div></div>
+      <div id="admTab-wishlists" class="hidden p-5 space-y-3 text-xs max-h-[75vh] overflow-y-auto"><div id="adminWishlistsList"></div></div>
+      <div id="admTab-products" class="hidden p-5 space-y-4 text-xs">
+        <div class="rounded-2xl border-2 border-mbgBlue-200 bg-mbgBlue-50/50 p-4 space-y-2.5">
+          <div class="font-bold text-mbgBlue-950"><i class="fas fa-folder-plus mr-1"></i>Add / Manage Product Categories</div>
+          <div class="flex flex-wrap gap-2">
+            <input id="admNewCategoryInput" type="text" placeholder="New category name (e.g. Feeders, Batteries)" class="flex-1 min-w-[200px] px-3 py-2 rounded-xl bg-white border" />
+            <button type="button" onclick="addProductCategory('admNewCategoryInput')" class="px-4 py-2 rounded-xl bg-mbgBlue-900 text-mbgGold-300 font-black cursor-pointer">+ Add Category</button>
+          </div>
+          <div id="admCategoryList" class="flex flex-wrap gap-1.5"></div>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="rounded-2xl border p-4 space-y-2.5">
+            <input id="admProdTitle" type="text" placeholder="Title *" class="w-full px-3 py-2 rounded-xl border" />
+            <div class="grid grid-cols-3 gap-2">
+              <select id="admProdCat" class="px-2 py-2 rounded-xl border font-bold"></select>
+              <input id="admProdPrice" type="number" placeholder="Price RWF *" class="px-2 py-2 rounded-xl border" />
+              <input id="admProdStock" type="number" value="10" placeholder="Stock" class="px-2 py-2 rounded-xl border" />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <select id="admProdCondition" class="px-2 py-2 rounded-xl border font-bold">
+                <option value="NEW">Condition: New</option>
+                <option value="USED">Condition: Used</option>
+              </select>
+              <input id="admProdLocation" type="text" placeholder="Location (e.g. Remera, Kigali)" class="px-2 py-2 rounded-xl border" />
+            </div>
+            <input id="admProdSpecs" type="text" placeholder="Specs (e.g. 528 eggs, 220V, auto turn)" class="w-full px-3 py-2 rounded-xl border" />
+            <div class="rounded-xl border bg-slate-50 p-2.5 space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <label class="font-black text-[11px] text-mbgBlue-950"><i class="fas fa-images mr-1 text-mbgBlue-700"></i>Product Photos (up to 3)</label>
+                <input id="admProdPhotosInput" type="file" accept="image/*" multiple onchange="handleProductPhotosSelect(event, 'adm')" class="text-[11px]" />
+              </div>
+              <div id="admProdPhotoPreviews" class="flex flex-wrap gap-2"></div>
+            </div>
+            <div class="flex gap-2">
+              <button type="button" onclick="adminAddProduct(false)" class="flex-1 py-2.5 rounded-xl bg-mbgBlue-900 text-mbgGold-300 font-black cursor-pointer">Save Product</button>
+              <button type="button" onclick="adminAddProduct(true)" class="flex-1 py-2.5 rounded-xl bg-emerald-700 text-white font-black cursor-pointer">Import (+20%)</button>
+            </div>
+          </div>
+          <div id="adminProductsList" class="rounded-2xl border p-4 space-y-2 max-h-96 overflow-y-auto"></div>
+        </div>
+      </div>
+      <div id="admTab-payments" class="hidden p-5 grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
+        <div class="rounded-2xl border p-4 space-y-2.5 bg-slate-50">
+          <h4 class="font-serif text-lg font-bold text-mbgBlue-950">Add Payment Method</h4>
+          <input id="payMethodNameInput" type="text" placeholder="Account / Registered Name *" class="w-full px-3 py-2 rounded-xl border bg-white" />
+          <input id="payMethodCodeInput" type="text" placeholder="Account / MoMo Code *" class="w-full px-3 py-2 rounded-xl border bg-white font-mono" />
+          <button type="button" onclick="savePaymentMethodFromAdmin()" class="w-full py-2.5 rounded-xl bg-mbgGold-400 text-mbgBlue-950 font-black cursor-pointer">Save Payment Method</button>
+        </div>
+        <div id="adminPaymentMethodsList" class="rounded-2xl border p-4 space-y-2 max-h-96 overflow-y-auto"></div>
+      </div>
+      <div id="admTab-socials" class="hidden p-5 grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
+        <div class="rounded-2xl border p-4 space-y-2.5">
+          <input id="adminSocialUrlInput" type="url" placeholder="https://instagram.com/mbg_global" class="w-full px-3 py-2 rounded-xl border" />
+          <button type="button" onclick="addSocialMediaFromAdmin()" class="w-full py-2.5 rounded-xl bg-mbgBlue-900 text-mbgGold-300 font-black cursor-pointer">Add Social Link</button>
+        </div>
+        <div id="adminSocialsList" class="rounded-2xl border p-4 space-y-2 max-h-96 overflow-y-auto"></div>
+      </div>
+      <div id="admTab-staff" class="hidden p-5 grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
+        <div class="rounded-2xl border p-4 space-y-2.5">
+          <input id="newStaffName" type="text" placeholder="Staff Full Name" class="w-full px-3 py-2 rounded-xl border" />
+          <input id="newStaffEmail" type="email" placeholder="Staff Email" class="w-full px-3 py-2 rounded-xl border" />
+          <input id="newStaffPhone" type="tel" placeholder="Staff Phone" class="w-full px-3 py-2 rounded-xl border" />
+          <button type="button" onclick="confirmNewStaff()" class="w-full py-2.5 rounded-xl bg-emerald-700 text-white font-black cursor-pointer">Confirm Staff</button>
+        </div>
+        <div id="adminStaffList" class="rounded-2xl border p-4 space-y-2 max-h-96 overflow-y-auto"></div>
+      </div>
+      <div id="admTab-layout" class="hidden p-5 space-y-3 text-xs">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <input id="cfgBrandTitle" type="text" placeholder="Brand Title" class="px-3 py-2 rounded-xl border" />
+          <input id="cfgFullBgUrlInput" type="url" placeholder="Full BG Image URL" class="px-3 py-2 rounded-xl border" />
+          <input type="file" accept=".jpg,.jpeg,image/jpeg" onchange="handleAdminJpgLogoSelect(event)" class="text-xs" />
+        </div>
+        <button type="button" onclick="saveSiteLayoutSettingsToDb()" class="px-5 py-2.5 rounded-xl bg-mbgBlue-900 text-mbgGold-300 font-black cursor-pointer">Save Layout</button>
+      </div>
+      <div id="admTab-ops" class="hidden p-5 grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
+        <div class="rounded-2xl border p-4 space-y-2">
+          <textarea id="admBroadcastInput" rows="2" placeholder="Broadcast message..." class="w-full p-2 rounded-xl border"></textarea>
+          <button type="button" onclick="publishBroadcast()" class="px-4 py-2 rounded-xl bg-mbgBlue-900 text-mbgGold-300 font-black cursor-pointer">Publish Broadcast</button>
+        </div>
+        <div class="rounded-2xl border p-4 space-y-2">
+          <input id="admLocTitle" type="text" placeholder="Location title" class="w-full px-2.5 py-2 rounded-xl border" />
+          <input id="admLocAddr" type="text" placeholder="Address" class="w-full px-2.5 py-2 rounded-xl border" />
+          <button type="button" onclick="publishLocation()" class="px-4 py-2 rounded-xl bg-emerald-700 text-white font-black cursor-pointer">Publish Location</button>
+        </div>
+      </div>
+      <div id="admTab-studio" class="hidden p-5 space-y-5 text-xs max-h-[78vh] overflow-y-auto">
+        <div class="bg-slate-900 text-white rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 border border-mbgGold-400/40">
+          <div class="font-black text-mbgGold-300">MBG Code Runner &amp; Page Studio</div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="runNaturalCommand('animate')" class="px-2.5 py-1.5 rounded-lg bg-mbgBlue-800 font-bold cursor-pointer">animate</button>
+            <button type="button" onclick="runNaturalCommand('reblue')" class="px-2.5 py-1.5 rounded-lg bg-mbgBlue-800 font-bold cursor-pointer">reblue</button>
+            <button type="button" onclick="runNaturalCommand('watermark')" class="px-2.5 py-1.5 rounded-lg bg-mbgBlue-800 font-bold cursor-pointer">watermark</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-6 space-y-3">
+            <input id="studioPageTitle" type="text" placeholder="Page Title *" class="w-full px-3 py-2 rounded-xl border font-semibold" />
+            <select id="studioPageAnim" class="w-full px-3 py-2 rounded-xl border font-bold">
+              <option value="anim-rise">Animation: Rise</option>
+              <option value="anim-pulse">Animation: Gold Pulse</option>
+              <option value="anim-float">Animation: Float</option>
+              <option value="anim-none">Animation: Static</option>
+            </select>
+            <textarea id="studioInstructions" rows="2" placeholder="Instructions..." class="w-full px-3 py-2 rounded-xl border"></textarea>
+            <textarea id="studioCodeEditor" rows="7" class="w-full p-3 rounded-2xl border font-mono text-xs bg-slate-950 text-emerald-300" placeholder="<div style='padding:20px;background:#082e6b;color:#facc15;border-radius:16px;'><h1>MBG Promo</h1></div>"></textarea>
+            <div class="flex gap-2">
+              <button type="button" onclick="checkAndRunStudioCode()" class="px-3 py-2 rounded-xl bg-mbgBlue-900 text-mbgGold-300 font-black cursor-pointer">Check &amp; Run</button>
+              <button type="button" onclick="publishStudioPage()" class="px-3 py-2 rounded-xl bg-emerald-700 text-white font-black cursor-pointer">Publish Page</button>
+            </div>
+            <div id="studioCodeStatus" class="text-[11px] font-mono text-slate-600">Ready.</div>
+            <div class="rounded-2xl border p-3 space-y-2">
+              <div class="font-bold">Shape Button Builder</div>
+              <div class="grid grid-cols-3 gap-2">
+                <input id="btnBuilderLabel" type="text" placeholder="Label" class="px-2.5 py-1.5 rounded-xl border" />
+                <select id="btnBuilderShape" class="px-2.5 py-1.5 rounded-xl border font-bold">
+                  <option value="pill">Pill</option><option value="rounded">Rounded</option><option value="outline">Outline</option><option value="gradient">Gradient</option>
+                </select>
+                <input id="btnBuilderColor" type="color" value="#082e6b" class="w-full h-9 rounded-xl border cursor-pointer" />
+              </div>
+              <button type="button" onclick="createBuilderButton()" class="w-full py-2 rounded-xl bg-mbgBlue-900 text-mbgGold-300 font-black cursor-pointer">Attach Button</button>
+              <div id="studioButtonsList" class="flex flex-wrap gap-1.5"></div>
+            </div>
+          </div>
+          <div class="lg:col-span-6 space-y-3">
+            <iframe id="studioCodeSandboxFrame" sandbox="allow-scripts" class="w-full h-72 rounded-2xl border-2 border-dashed border-mbgBlue-300 bg-white"></iframe>
+            <div id="studioPublishedPagesList" class="space-y-2"></div>
+          </div>
+        </div>
+      </div>
+      <div id="admTab-chatbot" class="hidden p-5 space-y-4 text-xs">
+        <div class="flex items-center justify-between">
+          <h3 class="font-serif text-2xl font-bold text-mbgBlue-950">Customer Chatbot API &amp; Icon</h3>
+          <span id="aiGateBadge" class="px-3.5 py-1.5 rounded-full bg-slate-200 text-slate-800 font-black">DETACHED</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <input id="aiBotNameField" type="text" value="MBG AI Assistant" class="px-3 py-2.5 rounded-xl border bg-white font-semibold" />
+          <input id="aiIconField" type="text" value="&#10022;" class="px-3 py-2.5 rounded-xl border bg-white font-semibold" />
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <input id="aiEndpointField" type="text" placeholder="API Endpoint URL (optional)" class="md:col-span-2 px-3 py-2.5 rounded-xl border bg-white font-mono" />
+          <input id="aiKeyField" type="password" autocomplete="off" placeholder="Session API Key (optional)" class="px-3 py-2.5 rounded-xl border bg-white font-mono" />
+        </div>
+        <textarea id="aiSystemPromptField" rows="2" placeholder="System instructions..." class="w-full px-3 py-2 rounded-xl border bg-white"></textarea>
+        <div class="flex gap-2">
+          <button type="button" onclick="attachAiToBrowser()" class="px-5 py-2.5 rounded-xl bg-mbgBlue-900 text-mbgGold-300 font-black cursor-pointer">Save &amp; Attach Chatbot</button>
+          <button type="button" onclick="detachAiFromBrowser()" class="px-4 py-2.5 rounded-xl bg-slate-200 text-slate-900 font-bold cursor-pointer">Detach</button>
+        </div>
+      </div>
+      <div id="admTab-analytics" class="hidden p-5 text-xs space-y-3">
+        <div class="grid grid-cols-3 gap-3">
+          <div class="rounded-xl border p-4"><div class="text-slate-500">3M Paid Revenue</div><div id="kpi3mRevenue" class="text-lg font-black">0 RWF</div></div>
+          <div class="rounded-xl border p-4"><div class="text-slate-500">3M Paid Orders</div><div id="kpi3mPaidOrders" class="text-lg font-black">0</div></div>
+          <div class="rounded-xl border p-4"><div class="text-slate-500">3M Chat Messages</div><div id="kpi3mChatMessages" class="text-lg font-black">0</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* === INTERNATIONAL MULTI-LANGUAGE & MULTI-CURRENCY CONFIG === */
+    const CURRENCY_CONFIG = {
+      USD: { symbol: "$", rate: 0.00073, decimals: 2 },
+      RWF: { symbol: "RWF ", rate: 1, decimals: 0 },
+      EUR: { symbol: "€", rate: 0.00067, decimals: 2 },
+      GBP: { symbol: "£", rate: 0.00057, decimals: 2 },
+      KES: { symbol: "KSh ", rate: 0.094, decimals: 0 },
+      UGX: { symbol: "USh ", rate: 2.7, decimals: 0 },
+      TZS: { symbol: "TSh ", rate: 1.95, decimals: 0 },
+      ZAR: { symbol: "R ", rate: 0.013, decimals: 2 },
+      AED: { symbol: "AED ", rate: 0.00268, decimals: 2 }
+    };
+
+    const I18N = {
+      en: {
+        dir: "ltr",
+        banner: "FREE DELIVERY on orders from 90,000 RWF+ • Customer pays delivery below 90,000 RWF",
+        deliveryHint: "90,000 RWF+ (or equivalent)",
+        heroBadge: "INTERNATIONAL MARKETPLACE • MULTI-CURRENCY & MULTI-LANGUAGE",
+        heroTitle: "Global Products Marketplace — Organized by Category",
+        heroSub: "Filter products by specifications, price range, condition (New or Used), and location worldwide.",
+        catalogHeading: "Products by Category",
+        previewHeading: "Available Products",
+        gateShop: "Browse Storefront",
+        navProducts: "Products",
+        navOrders: "My Orders",
+        navChat: "Chat & Facture",
+        navSignOut: "Sign Out"
+      },
+      rw: {
+        dir: "ltr",
+        banner: "KUGEZA UBUNTU ku bicuruzwa kuva kuri 90,000 RWF kuzamura",
+        deliveryHint: "90,000 RWF+ (cyangwa agaciro kayo)",
+        heroBadge: "ISOKO MPUZAMAHANGA • INDIMI N'AMAFARANGA BYINSHI",
+        heroTitle: "Isoko ry'Ibicuruzwa — Biri mu Byiciro",
+        heroSub: "Shungura ibicuruzwa hakurikijwe ibiranga byabyo, igiciro, niba ari bishya cyangwa byakoreshejwe, n'aho biherereye.",
+        catalogHeading: "Ibicuruzwa mu Byiciro",
+        previewHeading: "Ibicuruzwa Bihari",
+        gateShop: "Fungura Isoko",
+        navProducts: "Ibicuruzwa",
+        navOrders: "Ibyo Natumije",
+        navChat: "Ubutumwa & Inyemezabuguzi",
+        navSignOut: "Sohoka"
+      },
+      fr: {
+        dir: "ltr",
+        banner: "LIVRAISON GRATUITE dès 90 000 RWF • Frais à la charge du client en dessous",
+        deliveryHint: "90 000 RWF+ (ou équivalent)",
+        heroBadge: "MARCHÉ INTERNATIONAL • MULTI-DEVISE & MULTI-LANGUE",
+        heroTitle: "Marketplace Mondiale — Organisée par Catégorie",
+        heroSub: "Filtrez les produits par spécifications, budget, état (Neuf ou Occasion) et localisation.",
+        catalogHeading: "Produits par Catégorie",
+        previewHeading: "Produits Disponibles",
+        gateShop: "Voir la Boutique",
+        navProducts: "Produits",
+        navOrders: "Commandes",
+        navChat: "Chat & Facture",
+        navSignOut: "Déconnexion"
+      },
+      sw: {
+        dir: "ltr",
+        banner: "USAFIRISHAJI BURE kuanzia 90,000 RWF • Chini ya hapo hulipwa na mteja",
+        deliveryHint: "90,000 RWF+ (au sawa)",
+        heroBadge: "SOKO LA KIMATAIFA • LUGHA & SARAFU NYINGI",
+        heroTitle: "Soko la Bidhaa — Limepangwa kwa Makundi",
+        heroSub: "Chuja bidhaa kwa vipimo, bei, hali (Mpya au Iliyotumika), na eneo lako.",
+        catalogHeading: "Bidhaa kwa Makundi",
+        previewHeading: "Bidhaa Zilizopo",
+        gateShop: "Fungua Duka",
+        navProducts: "Bidhaa",
+        navOrders: "Oda Zangu",
+        navChat: "Gumzo & Risiti",
+        navSignOut: "Toka"
+      },
+      es: {
+        dir: "ltr",
+        banner: "ENVÍO GRATIS desde 90 000 RWF • Debajo de 90 000 RWF paga el cliente",
+        deliveryHint: "90 000 RWF+ (o equivalente)",
+        heroBadge: "MERCADO GLOBAL • MULTIDIVISA Y MULTIIDIOMA",
+        heroTitle: "Marketplace Global — Organizado por Categoría",
+        heroSub: "Filtra productos por especificaciones, rango de precio, estado (Nuevo o Usado) y ubicación.",
+        catalogHeading: "Productos por Categoría",
+        previewHeading: "Productos Disponibles",
+        gateShop: "Ver Tienda",
+        navProducts: "Productos",
+        navOrders: "Mis Pedidos",
+        navChat: "Chat y Factura",
+        navSignOut: "Salir"
+      },
+      ar: {
+        dir: "rtl",
+        banner: "توصيل مجاني للطلبات من 90,000 فرنك رواندي فأكثر",
+        deliveryHint: "90,000 RWF+ (أو ما يعادلها)",
+        heroBadge: "سوق عالمي • متعدد اللغات والعملات",
+        heroTitle: "السوق العالمي للمنتجات — منظمة حسب الفئة",
+        heroSub: "قم بتصفية المنتجات حسب المواصفات والسعر والحالة (جديد أو مستعمل) والموقع.",
+        catalogHeading: "المنتجات حسب الفئة",
+        previewHeading: "المنتجات المتاحة",
+        gateShop: "تصفح المتجر",
+        navProducts: "المنتجات",
+        navOrders: "طلباتي",
+        navChat: "الدردشة والفاتورة",
+        navSignOut: "خروج"
+      }
+    };
+
+    const LANG_STORAGE_KEY = "mbg_intl_lang_v1";
+    const CURR_STORAGE_KEY = "mbg_intl_curr_v1";
+    let currentLang = localStorage.getItem(LANG_STORAGE_KEY) || "en";
+    let currentCurrency = localStorage.getItem(CURR_STORAGE_KEY) || "USD";
+
+    function formatCurrency(amountRwf) {
+      const n = Number(amountRwf || 0);
+      const cfg = CURRENCY_CONFIG[currentCurrency] || CURRENCY_CONFIG.RWF;
+      if (currentCurrency === "RWF") return `${n.toLocaleString()} RWF`;
+      const converted = n * cfg.rate;
+      return `${cfg.symbol}${converted.toLocaleString(undefined, { minimumFractionDigits: cfg.decimals, maximumFractionDigits: cfg.decimals })}`;
+    }
+
+    function setInternationalLanguage(lang) {
+      currentLang = I18N[lang] ? lang : "en";
+      localStorage.setItem(LANG_STORAGE_KEY, currentLang);
+      const t = I18N[currentLang];
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = t.dir;
+      ["gateLangSelect", "intlLangSelect"].forEach((id) => { const el = document.getElementById(id); if (el) el.value = currentLang; });
+      const setText = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      setText("topBannerTextEl", t.banner);
+      setText("gateDeliveryHint", t.deliveryHint);
+      setText("heroBadgeTextEl", t.heroBadge);
+      setText("heroTitleTextEl", t.heroTitle);
+      setText("heroSubtitleTextEl", t.heroSub);
+      setText("catalogHeadingEl", t.catalogHeading);
+      setText("gatePreviewHeading", t.previewHeading);
+      setText("gateShopBtn", t.gateShop);
+      setText("navProductsBtn", t.navProducts);
+      setText("navOrdersBtn", t.navOrders);
+      setText("navChatBtn", t.navChat);
+      setText("navSignOutBtn", t.navSignOut);
+      renderCatalog();
+      renderGateSlide();
+      renderGateProductsPreview();
+    }
+
+    function setInternationalCurrency(curr) {
+      currentCurrency = CURRENCY_CONFIG[curr] ? curr : "RWF";
+      localStorage.setItem(CURR_STORAGE_KEY, currentCurrency);
+      ["gateCurrSelect", "intlCurrSelect"].forEach((id) => { const el = document.getElementById(id); if (el) el.value = currentCurrency; });
+      renderCatalog();
+      renderGateSlide();
+      renderGateProductsPreview();
+      if (!document.getElementById("cartModal")?.classList.contains("hidden")) renderCartModal();
+    }
+
+    /* === SUPABASE & APP STATE === */
+    const SUPABASE_URL = atob("aHR0cHM6Ly90enVudmRqd2htb2lhc3NrZXZ0by5zdXBhYmFzZS5jbw==");
+    const SUPABASE_KEY = atob("c2JfcHVibGlzaGFibGVfVjltQkNWR1B6dEJoMDNHalNDNlFOZ19HRzRTMnQ5dg==");
+    const FREE_DELIVERY_THRESHOLD = 90000;
+    const DAY_MS = 24 * 3600 * 1000;
+    const DEFAULT_CATEGORIES = ["Incubators", "Incubator Parts", "Auto Tools", "Poultry"];
+
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+      auth: { persistSession: true, storage: window.sessionStorage, autoRefreshToken: true }
+    });
+
+    const SEEDED_PRODUCTS = [
+      { id: 101, title: "Automatic Digital Egg Incubator 528", category: "Incubators", price: 320000, stock: 12, specs: "528 eggs • 220V/12V • Auto turning & humidity", condition: "NEW", location: "Remera, Kigali", ownerEmail: "mbg_admin", ownerName: "Mizi Business Group", source: "MBG", imageUrl: "" },
+      { id: 102, title: "Kuroiler Poultry & Starter Kit", category: "Poultry", price: 45000, stock: 30, specs: "Day-old chicks + drinker & feeder pack", condition: "NEW", location: "Gasabo, Kigali", ownerEmail: "kigali.poultry@mbg.rw", ownerName: "Kigali Poultry Hub", source: "ADVERTISER", imageUrl: "" },
+      { id: 103, title: "Automotive Diagnostic OBD2 Scanner", category: "Auto Tools", price: 85000, stock: 8, specs: "Multi-brand scanner • Toyota/Hyundai/VW", condition: "USED", location: "Kicukiro, Kigali", ownerEmail: "mbg_admin", ownerName: "Mizi Business Group", source: "MBG", imageUrl: "" },
+      { id: 104, title: "Incubator Turning Motor & Sensor Kit", category: "Incubator Parts", price: 28000, stock: 24, specs: "12V synchronous motor + SHT20 probe", condition: "NEW", location: "Nyarugenge, Kigali", ownerEmail: "mbg_admin", ownerName: "Mizi Business Group", source: "MBG", imageUrl: "" }
+    ];
+
+    let sessionUser = null;
+    let currentSession = { role: "preview", name: "Guest Preview", email: "", phone: "", district: "Kigali", isAdmin: true, isConfirmedStaff: true, isSignedInAdvertiser: true };
+    let selectedGateRole = "customer";
+    let gateSignupMode = false;
+    let activeCategory = "ALL";
+    let cart = [];
+    let customerWishlist = [];
+    let products = [...SEEDED_PRODUCTS];
+    let orders = [
+      { id: "MBG-90412", orderGroupId: "MBG-90412", sellerEmail: "mbg_admin", sellerName: "Mizi Business Group", owner: "preview@mbg.global", customerName: "Demo Buyer", phone: "+250788000111", district: "Remera, Kigali", items: [], total: 320000, paymentMethod: "MoMo", paymentRef: "TX-90412-DEMO", status: "PAID", createdAt: new Date().toISOString() }
+    ];
+    let advertisers = [
+      { id: "adv_demo", name: "Kigali Poultry Hub", fullName: "Jean Bosco", businessName: "Kigali Poultry Hub", email: "kigali.poultry@mbg.rw", phone: "+250788123456", address: "Gasabo, Kigali", confirmed: true, suspended: false, kycStatus: "VERIFIED", tin: "109882711", legalId: "11998800112233", liveAddress: "-1.9441, 30.0619", fullLocation: "Gasabo, Kigali", photos: [], lastSecurityCheckAt: Date.now() - 5 * DAY_MS, nextSecurityCheckAt: Date.now() + 25 * DAY_MS, paymentMethods: [{ name: "MTN MoMo", code: "*182*8*1*123456#", active: true }], account_class: "CLASS_A", commission_rate_pct: 7, contract_signed: true }
+    ];
+    let staffList = [];
+    let socials = [{ id: "soc_1", name: "WhatsApp", url: "https://wa.me/250795686996", icon: "fab fa-whatsapp", color: "#059669" }];
+    let paymentMethods = [{ id: "pm_1", name: "MTN MoMo Merchant", code: "*182*8*1*795686#", enabled: true }];
+    let chatMessages = [{ id: "m1", sellerEmail: "mbg_admin", customerEmail: "preview@mbg.global", senderName: "MBG Support", senderRole: "seller", text: "Welcome to MBG Global! Ask about shipping or bulk incubator pricing." }];
+    let wishlists = [];
+    let fraudAlerts = [];
+    let auditLogs = [{ id: "AUD-1", type: "SYSTEM_INIT", sellerEmail: "mbg_admin", detail: "Live preview audit ledger initialized.", createdAt: new Date().toISOString() }];
+    let siteConfig = {
+      brandTitle: "Mizi Business Group",
+      brandSubtitle: "Poultry • Incubators • Auto Tools",
+      fullBgImageUrl: "",
+      logoJpgDataUrl: "",
+      broadcastMessage: "",
+      locationPublished: true,
+      locationTitle: "MBG Global Hub — Kigali",
+      locationAddress: "KG 11 Ave, Remera, Kigali, Rwanda",
+      categories: [...DEFAULT_CATEGORIES],
+      customPages: [],
+      customButtons: [],
+      aiGate: { attached: true, botName: "MBG AI Assistant", icon: "✦", endpoint: "", systemPrompt: "" }
+    };
+    let kycPhotoDraft = [null, null];
+    let kycPdfDraft = null;
+    let productPhotoDrafts = { adv: [], adm: [] };
+    let logoTaps = 0, logoTapTimer = null;
+    let gateSlides = [], gateSlideIndex = 0, gateSlideTimer = null;
+    let checkedStudioCode = "";
+    let contractSigHasInk = false;
+    let contractEvidence = { screenDataUrl: "", telemetry: null };
+    let sessionAiApiKey = "";
+    let loginLockTimer = null;
+
+    const CART_TTL_MS = 2 * 60 * 60 * 1000;
+    const CART_STORAGE_KEY = "mbg_cart_v1";
+    const LOGIN_LOCK_KEY = "mbg_login_lock_v1";
+
+    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const rwf = (n) => formatCurrency(n);
+    const rwfRaw = (n) => `${Number(n || 0).toLocaleString()} RWF`;
+
+    function toast(msg) {
+      const el = document.getElementById("mbgToast");
+      if (!el) return;
+      el.textContent = msg; el.classList.remove("hidden");
+      clearTimeout(window.__t); window.__t = setTimeout(() => el.classList.add("hidden"), 3600);
+    }
+
+    function openModal(id) {
+      document.getElementById(id)?.classList.remove("hidden");
+      if (id === "cartModal") renderCartModal();
+      if (id === "ordersModal") renderOrdersModal();
+      if (id === "wishlistModal") renderWishlistModal();
+      if (id === "customerChatModal") { populateCustomerSellerSelect(); renderCustomerChat(); }
+    }
+    function closeModal(id) { document.getElementById(id)?.classList.add("hidden"); }
+
+    function showEntryGate() {
+      document.getElementById("mainAppShell").classList.add("hidden");
+      document.getElementById("entryGateScreen").classList.remove("hidden");
+      initGateSlider();
+    }
+
+    function enterStorefront(mode) {
+      document.getElementById("entryGateScreen").classList.add("hidden");
+      document.getElementById("mainAppShell").classList.remove("hidden");
+      const isAdv = mode === "advertiser";
+      document.getElementById("customerPortalSection").classList.toggle("hidden", isAdv);
+      document.getElementById("advertiserPortalSection").classList.toggle("hidden", !isAdv);
+      if (isAdv) {
+        syncCategorySelects();
+        enforceAdvertiserLock();
+        renderAdvertiserPanel();
+      }
+      updatePreviewButtons(mode);
+    }
+
+    function previewUnlockAdvertiser() {
+      const adv = advertisers[0];
+      if (adv) {
+        currentSession.email = adv.email;
+        currentSession.name = adv.businessName || adv.name;
+        adv.confirmed = true;
+        adv.suspended = false;
+      }
+      enforceAdvertiserLock();
+      renderAdvertiserPanel();
+      toast("Advertiser workspace unlocked for live preview.");
+    }
+
+    function updatePreviewButtons(activeMode) {
+      const gateBtn = document.getElementById("previewGateBtn");
+      const storeBtn = document.getElementById("previewStoreBtn");
+      const advBtn = document.getElementById("previewAdvBtn");
+      const isGate = !document.getElementById("entryGateScreen").classList.contains("hidden");
+      if (gateBtn) gateBtn.className = `px-3 py-1 rounded-lg cursor-pointer ${isGate ? "bg-mbgGold-400 text-mbgBlue-950 font-black" : "bg-white/10 hover:bg-white/20 font-bold"}`;
+      if (storeBtn) storeBtn.className = `px-3 py-1 rounded-lg cursor-pointer ${!isGate && activeMode === "customer" ? "bg-mbgGold-400 text-mbgBlue-950 font-black" : "bg-white/10 hover:bg-white/20 font-bold"}`;
+      if (advBtn) advBtn.className = `px-3 py-1 rounded-lg cursor-pointer ${!isGate && activeMode === "advertiser" ? "bg-mbgGold-400 text-mbgBlue-950 font-black" : "bg-white/10 hover:bg-white/20 font-bold"}`;
+    }
+
+    function getAllCategories() {
+      const fromConfig = Array.isArray(siteConfig.categories) ? siteConfig.categories : [];
+      const fromProducts = products.map((p) => p.category).filter(Boolean);
+      return [...new Set([...DEFAULT_CATEGORIES, ...fromConfig, ...fromProducts].map((c) => String(c).trim()).filter(Boolean))];
+    }
+
+    function syncCategorySelects() {
+      const cats = getAllCategories();
+      const opts = cats.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+      ["advCategory", "admProdCat"].forEach((id) => { const el = document.getElementById(id); if (el) el.innerHTML = opts; });
+      const chipHtml = cats.map((c) => `<span class="px-2.5 py-1 rounded-full bg-white border border-mbgBlue-200 text-mbgBlue-900 font-bold text-[11px]">${esc(c)}</span>`).join("");
+      ["advCategoryList", "admCategoryList"].forEach((id) => { const el = document.getElementById(id); if (el) el.innerHTML = chipHtml; });
+    }
+
+    async function addProductCategory(inputId) {
+      const inp = document.getElementById(inputId);
+      const name = (inp?.value || "").trim();
+      if (!name) return toast("Enter a category name first.");
+      const cats = getAllCategories();
+      if (cats.some((c) => c.toLowerCase() === name.toLowerCase())) return toast(`Category "${name}" already exists.`);
+      siteConfig.categories = [...cats, name];
+      inp.value = "";
+      syncCategorySelects(); renderChips();
+      try { await sb.from("site_settings").upsert({ id: "main", config: siteConfig, updated_at: new Date().toISOString() }, { onConflict: "id" }); } catch (_) {}
+      toast(`Category "${name}" added!`);
+    }
+
+    async function handleProductPhotosSelect(event, scope) {
+      const files = Array.from(event.target.files || []).slice(0, 3);
+      const previewEl = document.getElementById(scope === "adv" ? "advProdPhotoPreviews" : "admProdPhotoPreviews");
+      if (!files.length) return;
+      const uploadedUrls = [];
+      for (let i = 0; i < files.length; i++) {
+        const dataUrl = await new Promise((resolve) => {
+          const r = new FileReader();
+          r.onload = () => resolve(r.result);
+          r.readAsDataURL(files[i]);
+        });
+        uploadedUrls.push(dataUrl);
+      }
+      productPhotoDrafts[scope] = uploadedUrls;
+      if (previewEl) previewEl.innerHTML = uploadedUrls.map((u) => `<img src="${esc(u)}" alt="Preview" class="w-16 h-16 object-cover rounded-lg border" />`).join("");
+      toast(`${uploadedUrls.length} photo(s) ready.`);
+    }
+
+    function initGateSlider() {
+      gateSlides = products.slice(0, 8).map((p) => ({
+        title: p.title, category: p.category || "General", price: p.price || 0,
+        condition: (p.condition || "NEW").toUpperCase(), specs: p.specs || "", location: p.location || "Kigali", imageUrl: p.imageUrl || ""
+      }));
+      gateSlideIndex = 0;
+      renderGateProductsPreview();
+      renderGateSlide();
+      clearInterval(gateSlideTimer);
+      gateSlideTimer = setInterval(nextGateSlide, 4200);
+    }
+
+    function renderGateSlide() {
+      if (!gateSlides.length) return;
+      const s = gateSlides[gateSlideIndex % gateSlides.length];
+      const card = document.getElementById("gateSliderCard");
+      if (!card) return;
+      card.classList.remove("mbg-slide-animate"); void card.offsetWidth; card.classList.add("mbg-slide-animate");
+      const gImg = document.getElementById("gateSlideImg");
+      if (gImg) {
+        if (s.imageUrl) { gImg.src = s.imageUrl; gImg.classList.remove("hidden"); }
+        else { gImg.removeAttribute("src"); gImg.classList.add("hidden"); }
+      }
+      document.getElementById("gateSlideCounter").textContent = `${gateSlideIndex + 1} / ${gateSlides.length}`;
+      document.getElementById("gateSlideCategory").textContent = s.category;
+      const condEl = document.getElementById("gateSlideCondition");
+      condEl.textContent = s.condition;
+      document.getElementById("gateSlideTitle").textContent = s.title;
+      document.getElementById("gateSlideSpecs").textContent = s.specs;
+      document.getElementById("gateSlidePrice").textContent = formatCurrency(s.price);
+      document.getElementById("gateSlideLocation").innerHTML = `<i class="fas fa-map-marker-alt text-mbgGold-400 mr-1"></i>${esc(s.location)}`;
+      document.getElementById("gateSliderDots").innerHTML = gateSlides.map((_, i) => `<button type="button" onclick="gateSlideIndex=${i};renderGateSlide();" class="w-2 h-2 rounded-full cursor-pointer ${i === gateSlideIndex ? "bg-mbgGold-400 w-5" : "bg-white/35"} transition-all"></button>`).join("");
+    }
+    function nextGateSlide() { gateSlideIndex = (gateSlideIndex + 1) % gateSlides.length; renderGateSlide(); }
+    function prevGateSlide() { gateSlideIndex = (gateSlideIndex - 1 + gateSlides.length) % gateSlides.length; renderGateSlide(); }
+
+    function renderGateProductsPreview() {
+      const box = document.getElementById("gateProductsPreviewList");
+      if (!box) return;
+      box.innerHTML = products.slice(0, 10).map((p) => `
+        <div onclick="enterStorefront('customer')" class="rounded-xl border border-slate-200 hover:border-mbgBlue-400 p-3 bg-slate-50 cursor-pointer flex gap-2.5 items-center">
+          <div class="w-11 h-11 rounded-lg bg-mbgBlue-100 text-mbgBlue-700 flex items-center justify-center shrink-0 font-black text-xs"><i class="fas fa-box"></i></div>
+          <div class="min-w-0 flex-1">
+            <div class="text-[9px] font-black uppercase text-mbgBlue-800">${esc(p.category)} &bull; ${esc(p.condition || "NEW")}</div>
+            <div class="font-serif font-bold text-sm text-mbgBlue-950 truncate">${esc(p.title)}</div>
+            <div class="font-black text-xs text-mbgBlue-900">${formatCurrency(p.price)}</div>
+          </div>
+        </div>`).join("");
+    }
+
+    function selectGateRole(role) {
+      selectedGateRole = role;
+      document.getElementById("gateRoleCustomerBtn").className = role === "customer" ? "p-3 rounded-2xl border-2 border-mbgBlue-900 bg-mbgBlue-50 text-left cursor-pointer" : "p-3 rounded-2xl border-2 border-slate-200 bg-white text-left cursor-pointer";
+      document.getElementById("gateRoleAdvertiserBtn").className = role === "advertiser" ? "p-3 rounded-2xl border-2 border-mbgGold-400 bg-amber-50 text-left cursor-pointer" : "p-3 rounded-2xl border-2 border-slate-200 bg-white text-left cursor-pointer";
+    }
+    function toggleGateSignupMode() {
+      gateSignupMode = !gateSignupMode;
+      document.getElementById("gateSignupFields").classList.toggle("hidden", !gateSignupMode);
+      document.getElementById("gateSubmitBtn").textContent = gateSignupMode ? "Create Account" : "Sign In";
+      document.getElementById("gateToggleModeBtn").textContent = gateSignupMode ? "Back to Sign In" : "Create Account";
+    }
+    function handleLogoTap() {
+      logoTaps++; clearTimeout(logoTapTimer);
+      if (logoTaps >= 5) { logoTaps = 0; openAdminStudio(); toast("Admin Studio opened."); return; }
+      logoTapTimer = setTimeout(() => { logoTaps = 0; }, 1400);
+    }
+
+    function getLoginLockMap() { try { return JSON.parse(localStorage.getItem(LOGIN_LOCK_KEY) || "{}"); } catch (_) { return {}; } }
+    function saveLoginLockMap(m) { try { localStorage.setItem(LOGIN_LOCK_KEY, JSON.stringify(m)); } catch (_) {} }
+    function getLoginLockState(email) {
+      const k = (email || "").trim().toLowerCase();
+      const st = getLoginLockMap()[k] || { attempts: 0, lockUntil: 0 };
+      const remMs = Math.max(0, (st.lockUntil || 0) - Date.now());
+      return { locked: remMs > 0, remMs };
+    }
+    function recordFailedLogin(email) {
+      const k = (email || "").trim().toLowerCase();
+      if (!k) return;
+      const map = getLoginLockMap();
+      const cur = map[k] || { attempts: 0, lockUntil: 0 };
+      cur.attempts += 1;
+      if (cur.attempts >= 3) cur.lockUntil = Date.now() + 60000;
+      map[k] = cur; saveLoginLockMap(map);
+      startLoginLockCountdown(k);
+    }
+    function clearLoginLock(email) {
+      const k = (email || "").trim().toLowerCase();
+      if (!k) return;
+      const map = getLoginLockMap(); delete map[k]; saveLoginLockMap(map);
+      clearInterval(loginLockTimer);
+    }
+    function startLoginLockCountdown(email) {
+      clearInterval(loginLockTimer);
+      const tick = () => {
+        const st = getLoginLockState(email);
+        const btn = document.getElementById("gateSubmitBtn");
+        const err = document.getElementById("gateErrorBox");
+        if (!st.locked) { if (btn) btn.disabled = false; clearInterval(loginLockTimer); return; }
+        const secs = Math.ceil(st.remMs / 1000);
+        if (btn) { btn.disabled = true; btn.textContent = `Locked (${secs}s)`; }
+        if (err) { err.textContent = `Too many attempts. Wait ${secs}s.`; err.classList.remove("hidden"); }
+      };
+      tick(); loginLockTimer = setInterval(tick, 1000);
+    }
+
+    async function handleGateAuth() {
+      const email = document.getElementById("gateEmailInput").value.trim().toLowerCase();
+      if (getLoginLockState(email).locked) return startLoginLockCountdown(email);
+      const password = document.getElementById("gatePasswordInput").value;
+      const errBox = document.getElementById("gateErrorBox");
+      const okBox = document.getElementById("gateSuccessBox");
+      errBox.classList.add("hidden"); okBox.classList.add("hidden");
+
+      if (gateSignupMode) {
+        const name = document.getElementById("gateNameInput").value.trim();
+        const phone = document.getElementById("gatePhoneInput").value.trim();
+        const district = document.getElementById("gateDistrictInput").value.trim();
+        const { error } = await sb.auth.signUp({ email, password, options: { data: { full_name: name, phone, district, role: selectedGateRole } } });
+        if (error) { errBox.textContent = error.message; errBox.classList.remove("hidden"); return; }
+        okBox.textContent = "Account created! Check your email or sign in."; okBox.classList.remove("hidden");
+        return;
+      }
+
+      const { data, error } = await sb.auth.signInWithPassword({ email, password });
+      if (error || !data?.user) {
+        recordFailedLogin(email);
+        errBox.textContent = error?.message || "Invalid credentials.";
+        errBox.classList.remove("hidden");
+        return;
+      }
+      clearLoginLock(email);
+      sessionUser = data.user;
+      currentSession = { role: selectedGateRole, name: data.user.user_metadata?.full_name || email.split("@")[0], email, phone: "", district: "Kigali", isAdmin: true, isConfirmedStaff: true, isSignedInAdvertiser: true };
+      document.getElementById("activeUserPill").textContent = `${currentSession.role.toUpperCase()}: ${currentSession.name}`;
+      await loadAllSupabaseData();
+      enterStorefront(selectedGateRole);
+      toast("Signed in successfully.");
+    }
+
+    async function sendGatePasswordReset() {
+      const email = (document.getElementById("forgotEmailInput").value || "").trim().toLowerCase();
+      const box = document.getElementById("forgotStatusBox");
+      if (!email) { box.textContent = "Enter your email first."; box.className = "rounded-xl p-2.5 text-xs font-bold border bg-rose-50 border-rose-200 text-rose-700"; box.classList.remove("hidden"); return; }
+      const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: window.location.href });
+      box.textContent = error ? error.message : "Reset link sent! Check your inbox.";
+      box.className = `rounded-xl p-2.5 text-xs font-bold border ${error ? "bg-rose-50 border-rose-200 text-rose-700" : "bg-emerald-50 border-emerald-200 text-emerald-800"}`;
+      box.classList.remove("hidden");
+    }
+
+    async function loadAllSupabaseData() {
+      const badge = document.getElementById("supabaseStatusBadge");
+      const safeQ = async (fn) => { try { return await fn(); } catch (_) { return { data: null }; } };
+      const [cfgRes, prodRes, ordRes, advRes] = await Promise.all([
+        safeQ(() => sb.from("site_settings").select("*").eq("id", "main").maybeSingle()),
+        safeQ(() => sb.from("products").select("*").order("id", { ascending: true })),
+        safeQ(() => sb.from("orders").select("*").order("created_at", { ascending: false })),
+        safeQ(() => sb.from("advertisers").select("*"))
+      ]);
+      if (prodRes?.data?.length) {
+        products = prodRes.data.map((r) => ({
+          id: r.id, title: r.title, category: r.category || "General", price: r.price, stock: r.stock,
+          specs: r.specs || r.description || "", condition: (r.condition || "NEW").toUpperCase(), location: r.location || "Kigali",
+          ownerEmail: r.owner_email || "mbg_admin", ownerName: r.owner_name || "Mizi Business Group", source: r.source || "MBG",
+          imageUrl: r.image_url || ""
+        }));
+        if (badge) badge.textContent = "Supabase Live";
+      } else if (badge) {
+        badge.textContent = "Preview Seeded";
+      }
+      if (cfgRes?.data?.config) siteConfig = { ...siteConfig, ...cfgRes.data.config };
+      if (ordRes?.data?.length) orders = ordRes.data.map((r) => ({ id: r.id, sellerEmail: r.seller_email, sellerName: r.seller_name, owner: r.customer_email, customerName: r.customer_name, phone: r.customer_phone, district: r.district, total: r.total_rwf, paymentRef: r.payment_ref, status: r.payment_status, createdAt: r.created_at }));
+      if (advRes?.data?.length) advertisers = advRes.data.map((r) => ({ id: r.id, name: r.name, fullName: r.full_name, businessName: r.business_name, email: r.email, phone: r.phone, address: r.address, confirmed: r.confirmed, suspended: r.suspended, kycStatus: r.kyc_status, tin: r.tin, legalId: r.legal_id, liveAddress: r.live_address, fullLocation: r.full_location, paymentMethods: r.payment_methods || [], lastSecurityCheckAt: Number(r.last_security_check_at || 0), nextSecurityCheckAt: Number(r.next_security_check_at || 0), account_class: r.account_class || "CLASS_A", commission_rate_pct: r.commission_rate_pct || 7, contract_signed: r.contract_signed }));
+    }
+
+    function applySiteConfig() {
+      document.getElementById("siteBrandTitleEl").textContent = siteConfig.brandTitle || "Mizi Business Group";
+      document.getElementById("siteBrandSubtitleEl").textContent = siteConfig.brandSubtitle || "Poultry • Incubators • Auto Tools";
+      renderCustomButtonsBar();
+      renderCustomPagesNav();
+      applyAiGate();
+      const locSec = document.getElementById("publishedLocationSection");
+      if (locSec && siteConfig.locationPublished) {
+        locSec.classList.remove("hidden");
+        document.getElementById("pubLocationTitle").textContent = siteConfig.locationTitle || "MBG Global Hub";
+        document.getElementById("pubLocationAddress").textContent = siteConfig.locationAddress || "Kigali, Rwanda";
+        document.getElementById("pubLocationMapBtn").href = `https://maps.google.com/?q=${encodeURIComponent(siteConfig.locationAddress || "Kigali")}`;
+      }
+    }
+
+    function renderChips() {
+      const cats = ["ALL", ...getAllCategories()];
+      document.getElementById("categoryChips").innerHTML = cats.map((c) => `<button type="button" onclick="activeCategory='${esc(c)}';renderChips();renderCatalog();" class="px-3.5 py-1.5 rounded-full text-xs font-bold cursor-pointer ${activeCategory === c ? "bg-mbgGold-400 text-mbgBlue-950" : "bg-white/15 text-white hover:bg-white/25"}">${esc(c)}</button>`).join("");
+    }
+
+    function resetCatalogFilters() {
+      activeCategory = "ALL";
+      ["catalogSearch", "filterSpecs", "filterLocation", "filterMinPrice", "filterMaxPrice"].forEach((id) => { const el = document.getElementById(id); if (el) el.value = ""; });
+      document.getElementById("filterCondition").value = "ALL";
+      document.getElementById("filterSortBy").value = "CATEGORY";
+      renderChips(); renderCatalog();
+    }
+
+    function useNearMeLocation() {
+      document.getElementById("filterLocation").value = currentSession.district || "Kigali";
+      renderCatalog();
+      toast(`Filtering near ${document.getElementById("filterLocation").value}`);
+    }
+
+    function productCardHtml(p) {
+      const cond = (p.condition || "NEW").toUpperCase();
+      const condBadge = cond === "USED"
+        ? `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300 text-[9px] font-black">USED</span>`
+        : `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-300 text-[9px] font-black">NEW</span>`;
+      return `
+        <article class="rounded-2xl border bg-white p-4 flex flex-col justify-between gap-3 shadow-sm hover:shadow-md transition">
+          <div class="space-y-1.5">
+            ${p.imageUrl ? `<img src="${esc(p.imageUrl)}" alt="${esc(p.title)}" class="w-full h-40 object-cover rounded-xl border border-slate-100 mb-1" />` : `<div class="w-full h-28 rounded-xl bg-mbgBlue-50 border border-mbgBlue-100 flex items-center justify-center text-mbgBlue-300 text-xs font-bold mb-1"><i class="fas fa-image mr-1.5"></i>${esc(p.category)}</div>`}
+            <div class="flex justify-between items-center text-[10px] font-black uppercase">
+              <div class="flex items-center gap-1.5">${condBadge}<span class="text-mbgBlue-800">${esc(p.category)}</span></div>
+              <button type="button" onclick="toggleWishlist(${p.id})" class="text-rose-600 cursor-pointer"><i class="fas fa-heart"></i></button>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-mbgBlue-950">${esc(p.title)}</h3>
+            <p class="text-[11px] text-slate-600">${esc(p.specs || "")}</p>
+            <div class="text-[10px] font-semibold text-slate-500"><i class="fas fa-map-marker-alt text-mbgBlue-700 mr-1"></i>${esc(p.location || "Kigali")}</div>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t">
+            <div><div class="font-black text-sm text-mbgBlue-950">${formatCurrency(p.price)}</div><div class="text-[10px] text-slate-500">Stock: ${p.stock}</div></div>
+            <div class="flex gap-1">
+              <button type="button" onclick="openSellerChat('${esc(p.ownerEmail || "mbg_admin")}')" class="px-2.5 py-2 rounded-xl bg-slate-100 text-xs cursor-pointer"><i class="fas fa-comment-dots"></i></button>
+              <button type="button" onclick="addToCart(${p.id})" class="px-3 py-2 rounded-xl bg-mbgBlue-900 text-mbgGold-300 font-black text-xs cursor-pointer">+ Cart</button>
+            </div>
+          </div>
+        </article>`;
+    }
+
+    function renderCatalog() {
+      const q = (document.getElementById("catalogSearch")?.value || "").trim().toLowerCase();
+      const specQ = (document.getElementById("filterSpecs")?.value || "").trim().toLowerCase();
+      const condQ = (document.getElementById("filterCondition")?.value || "ALL").toUpperCase();
+      const locQ = (document.getElementById("filterLocation")?.value || "").trim().toLowerCase();
+      const minP = Number(document.getElementById("filterMinPrice")?.value || 0);
+      const maxP = Number(document.getElementById("filterMaxPrice")?.value || 0);
+      const sortBy = document.getElementById("filterSortBy")?.value || "CATEGORY";
+
+      let rows = products.filter((p) => {
+        if (activeCategory !== "ALL" && p.category !== activeCategory) return false;
+        if (q && !`${p.title} ${p.category || ""}`.toLowerCase().includes(q)) return false;
+        if (specQ && !`${p.specs || ""} ${p.title || ""}`.toLowerCase().includes(specQ)) return false;
+        if (condQ !== "ALL" && (p.condition || "NEW").toUpperCase() !== condQ) return false;
+        if (locQ && !`${p.location || ""}`.toLowerCase().includes(locQ)) return false;
+        if (minP > 0 && Number(p.price || 0) < minP) return false;
+        if (maxP > 0 && Number(p.price || 0) > maxP) return false;
+        return true;
+      });
+
+      const countEl = document.getElementById("catalogResultCount");
+      if (countEl) countEl.textContent = `${rows.length} product${rows.length === 1 ? "" : "s"}`;
+      const container = document.getElementById("catalogGrid");
+      if (!container) return;
+
+      if (!rows.length) {
+        container.innerHTML = `<div class="rounded-2xl border bg-slate-50 p-10 text-center text-xs font-bold text-slate-500">No products match your current filters.</div>`;
+        return;
+      }
+
+      if (sortBy === "CATEGORY") {
+        const grouped = {};
+        rows.forEach((p) => { const cat = p.category || "General"; (grouped[cat] = grouped[cat] || []).push(p); });
+        container.innerHTML = Object.entries(grouped).map(([cat, items]) => `
+          <div class="space-y-3">
+            <div class="flex items-center justify-between border-b-2 border-mbgBlue-100 pb-2">
+              <h3 class="font-serif text-2xl font-bold text-mbgBlue-950">${esc(cat)}</h3>
+              <span class="px-2.5 py-0.5 rounded-full bg-mbgBlue-100 text-mbgBlue-900 text-[10px] font-black">${items.length} item${items.length === 1 ? "" : "s"}</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">${items.map(productCardHtml).join("")}</div>
+          </div>`).join("");
+        return;
+      }
+
+      if (sortBy === "PRICE_ASC") rows.sort((a, b) => Number(a.price || 0) - Number(b.price || 0));
+      if (sortBy === "PRICE_DESC") rows.sort((a, b) => Number(b.price || 0) - Number(a.price || 0));
+      container.innerHTML = `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">${rows.map(productCardHtml).join("")}</div>`;
+    }
+
+    function saveCartToStorage() { try { localStorage.setItem(CART_STORAGE_KEY, JSON.stringify({ items: cart, updatedAt: Date.now() })); } catch (_) {} }
+    function loadCartFromStorage() {
+      try {
+        const d = JSON.parse(localStorage.getItem(CART_STORAGE_KEY) || "{}");
+        if (d.updatedAt && (Date.now() - d.updatedAt) <= CART_TTL_MS && Array.isArray(d.items)) cart = d.items;
+      } catch (_) {}
+    }
+    function clearCartStorage() { cart = []; try { localStorage.removeItem(CART_STORAGE_KEY); } catch (_) {} }
+    function pruneExpiredCart() {
+      if (!cart.length) return;
+      try {
+        const d = JSON.parse(localStorage.getItem(CART_STORAGE_KEY) || "{}");
+        if (d.updatedAt && (Date.now() - d.updatedAt) > CART_TTL_MS) { clearCartStorage(); updateBadges(); toast("Cart expired after 2 hours."); }
+      } catch (_) {}
+    }
+
+    function addToCart(id) {
+      const p = products.find((x) => x.id === id);
+      if (!p || p.stock <= 0) return toast("Out of stock.");
+      const ex = cart.find((c) => c.id === id);
+      if (ex) ex.qty += 1; else cart.push({ id: p.id, title: p.title, price: p.price, qty: 1, ownerEmail: p.ownerEmail || "mbg_admin", ownerName: p.ownerName || "Mizi Business Group" });
+      saveCartToStorage(); updateBadges(); toast(`Added "${p.title}" (2h cart)`);
+    }
+
+    function toggleWishlist(id) {
+      const p = products.find((x) => x.id === id); if (!p) return;
+      const idx = customerWishlist.findIndex((w) => w.id === id);
+      if (idx >= 0) customerWishlist.splice(idx, 1); else customerWishlist.push({ id: p.id, title: p.title, price: p.price });
+      updateBadges(); toast("Wishlist updated.");
+    }
+
+    function renderWishlistModal() {
+      document.getElementById("wishlistItemsBox").innerHTML = customerWishlist.map((w) => `<div class="p-2 rounded-xl border bg-slate-50">${esc(w.title)} — ${formatCurrency(w.price)}</div>`).join("") || `<p class="text-slate-500">Wishlist is empty.</p>`;
+    }
+
+    async function submitWishlistToAdmin() {
+      if (!customerWishlist.length) return toast("Add an item to wishlist first.");
+      wishlists.unshift({ id: "WL-" + Date.now(), customer_name: currentSession.name, note: document.getElementById("wishlistNoteInput").value.trim() });
+      customerWishlist = []; updateBadges(); closeModal("wishlistModal"); toast("Wishlist sent to Admin.");
+    }
+
+    function renderCartModal() {
+      const groups = {};
+      cart.forEach((i) => { const k = i.ownerEmail || "mbg_admin"; groups[k] = groups[k] || { sellerEmail: k, sellerName: i.ownerName, items: [], subtotal: 0 }; groups[k].items.push(i); groups[k].subtotal += i.price * i.qty; });
+      const gList = Object.values(groups);
+      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      document.getElementById("cartBox").innerHTML = gList.map((g, idx) => `<div class="rounded-xl border p-3 bg-slate-50 space-y-1.5"><div class="flex justify-between font-black"><span>${esc(g.sellerName)}</span><span>${formatCurrency(g.subtotal)}</span></div><input id="inst_ref_${idx}" type="text" placeholder="Payment Ref for ${esc(g.sellerName)}" class="w-full px-2.5 py-1.5 rounded-lg border bg-white text-xs" /></div>`).join("") || `<p class="text-slate-500">Cart is empty.</p>`;
+      document.getElementById("cartTotal").textContent = formatCurrency(total);
+      const del = document.getElementById("cartDeliveryPolicyBox");
+      del.className = `rounded-xl p-2.5 text-xs font-bold border ${total >= FREE_DELIVERY_THRESHOLD ? "bg-emerald-50 border-emerald-300 text-emerald-900" : "bg-amber-50 border-amber-300 text-amber-950"}`;
+      del.textContent = total >= FREE_DELIVERY_THRESHOLD ? `FREE Delivery (>= ${formatCurrency(FREE_DELIVERY_THRESHOLD)})` : `Customer Pays Delivery (< ${formatCurrency(FREE_DELIVERY_THRESHOLD)})`;
+    }
+
+    async function checkoutOrders() {
+      if (!cart.length) return toast("Your cart is empty.");
+      if (!document.getElementById("orderConfirmCheckbox")?.checked) return toast("Please confirm your order details first.");
+      const txId = (document.getElementById("orderTransactionIdInput")?.value || "").trim();
+      if (!txId) return toast("Enter your Payment Transaction ID before submitting.");
+      const name = document.getElementById("orderFullName").value.trim() || currentSession.name;
+      const phone = document.getElementById("orderPhone").value.trim() || "+250788000000";
+      const district = document.getElementById("orderDistrict").value.trim() || "Kigali";
+      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const id = "MBG-" + Date.now().toString().slice(-5);
+      orders.unshift({ id, orderGroupId: id, sellerEmail: cart[0].ownerEmail || "mbg_admin", sellerName: cart[0].ownerName || "MBG", owner: currentSession.email || "preview@mbg.global", customerName: name, phone, district, items: [...cart], total, paymentRef: txId, status: "PENDING_PAYMENT", createdAt: new Date().toISOString() });
+      auditLogs.unshift({ id: "AUD-" + Date.now(), type: "PAYMENT_AUDIT", sellerEmail: cart[0].ownerEmail || "mbg_admin", detail: `Order ${id} submitted with TxID ${txId}`, createdAt: new Date().toISOString() });
+      downloadOrderPdf(orders[0]);
+      clearCartStorage(); updateBadges(); closeModal("cartModal"); toast(`Order ${id} saved & PDF receipt downloaded.`);
+    }
+
+    function downloadOrderPdf(o) {
+      if (!window.jspdf) return;
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF();
+      doc.setFontSize(15); doc.text("MBG GLOBAL VERIFIED RECEIPT", 15, 20);
+      doc.setFontSize(10);
+      doc.text(`Order: ${o.id} | Customer: ${o.customerName} | Phone: ${o.phone}`, 15, 32);
+      doc.text(`Seller: ${o.sellerName} | TxID: ${o.paymentRef || "N/A"} | Total: ${rwfRaw(o.total)}`, 15, 42);
+      doc.save(`MBG-Receipt-${o.id}.pdf`);
+    }
+
+    function renderOrdersModal() {
+      document.getElementById("ordersBox").innerHTML = orders.map((o) => `<div class="rounded-xl border p-3 bg-slate-50 flex flex-wrap justify-between items-center gap-2"><div><strong>${esc(o.id)}</strong> &bull; ${esc(o.sellerName)} &bull; ${formatCurrency(o.total)} <span class="text-[10px] font-mono">(${esc(o.status)})</span></div><button type="button" onclick='downloadOrderPdf(${JSON.stringify(o)})' class="px-3 py-1 rounded-lg bg-mbgBlue-900 text-mbgGold-300 font-bold cursor-pointer">PDF</button></div>`).join("");
+    }
+
+    function submitCustomerEFacture() {
+      const oid = (document.getElementById("efactureOrderIdInput")?.value || "").trim();
+      const ref = (document.getElementById("efactureRefInput")?.value || "").trim();
+      if (!oid || !ref) return toast("Enter Order ID and e-Facture reference.");
+      auditLogs.unshift({ id: "EFAC-" + Date.now(), type: "EFACTURE_SUBMITTED", sellerEmail: "mbg_admin", detail: `e-Facture ${ref} for ${oid}`, createdAt: new Date().toISOString() });
+      toast("e-Facture submitted to Admin.");
+    }
+
+    function openSellerChat(sellerEmail) { openModal("customerChatModal"); populateCustomerSellerSelect(sellerEmail); renderCustomerChat(); }
+    function populateCustomerSellerSelect(selected) {
+      const sellers = [{ email: "mbg_admin", name: "MBG Official Support" }, ...advertisers.map((a) => ({ email: a.email, name: a.businessName || a.name }))];
+      document.getElementById("custChatSellerSelect").innerHTML = sellers.map((s) => `<option value="${esc(s.email)}" ${selected === s.email ? "selected" : ""}>${esc(s.name)}</option>`).join("");
+    }
+    function renderCustomerChat() {
+      const seller = document.getElementById("custChatSellerSelect").value;
+      const rows = chatMessages.filter((m) => m.sellerEmail === seller);
+      document.getElementById("custChatMessages").innerHTML = rows.map((m) => `<div class="p-2 rounded-xl bg-white border"><strong>${esc(m.senderName)}:</strong> ${esc(m.text)}</div>`).join("") || `<p class="text-slate-400">No messages yet.</p>`;
+    }
+    function sendCustomerChat() {
+      const inp = document.getElementById("custChatInput"); if (!inp.value.trim()) return;
+      const seller = document.getElementById("custChatSellerSelect").value;
+      chatMessages.push({ id: "m_" + Date.now(), sellerEmail: seller, customerEmail: currentSession.email || "preview@mbg.global", senderName: currentSession.name, senderRole: "customer", text: inp.value.trim() });
+      inp.value = ""; renderCustomerChat();
+    }
+
+    function openProfileModal() {
+      openModal("profileModal");
+      document.getElementById("profileRoleSubtitle").textContent = `${currentSession.role.toUpperCase()} • ${currentSession.email || "Preview Mode"}`;
+      document.getElementById("profFullName").value = currentSession.name;
+      document.getElementById("profPhone").value = currentSession.phone;
+      document.getElementById("profEmail").value = currentSession.email || "preview@mbg.global";
+      document.getElementById("profAddress").value = currentSession.district;
+    }
+    function savePersonalProfile() {
+      currentSession.name = document.getElementById("profFullName").value.trim() || currentSession.name;
+      currentSession.phone = document.getElementById("profPhone").value.trim();
+      currentSession.district = document.getElementById("profAddress").value.trim() || "Kigali";
+      toast("Profile saved.");
+    }
+    function captureLiveGpsAddress() {
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition((p) => { document.getElementById("kycLiveAddress").value = `${p.coords.latitude.toFixed(5)}, ${p.coords.longitude.toFixed(5)}`; toast("GPS captured."); }, () => toast("GPS unavailable in preview."));
+      }
+    }
+    function handleKycPhotoUpload(e, idx) {
+      const f = e.target.files?.[0]; if (!f) return;
+      document.getElementById(`kycPhotoPreview${idx}`).textContent = `${f.name} (${Math.round(f.size / 1024)} KB)`;
+    }
+    function handleKycPdfUpload(e) {
+      const f = e.target.files?.[0]; if (!f) return;
+      kycPdfDraft = { name: f.name, size: f.size };
+      document.getElementById("kycPdfPreview").textContent = `PDF Ready: ${f.name}`;
+    }
+    function submitAdvertiserKyc() { toast("KYC submitted for Admin verification."); }
+
+    function enforceAdvertiserLock() {
+      const adv = advertisers[0];
+      const confirmed = Boolean(adv && adv.confirmed && !adv.suspended);
+      document.getElementById("advPendingLockScreen")?.classList.toggle("hidden", confirmed);
+      document.getElementById("advUnlockedWorkspace")?.classList.toggle("hidden", !confirmed);
+      const bill = document.getElementById("advBillingBanner");
+      if (bill && adv) {
+        bill.innerHTML = `
+          <div><div class="text-[10px] uppercase text-slate-500">Account Class</div><div class="font-black text-mbgBlue-950">${esc(adv.account_class || "CLASS_A")} (${adv.commission_rate_pct || 7}% Commission)</div></div>
+          <div><div class="text-[10px] uppercase text-slate-500">30-Day Cycle</div><div class="font-black text-mbgBlue-950">${esc(format30DayTimer(adv))}</div></div>
+          <div><div class="text-[10px] uppercase text-slate-500">Contract</div><div class="font-black text-emerald-700">${adv.contract_signed ? "SIGNED & VERIFIED" : "PENDING"}</div></div>`;
+      }
+    }
+
+    function format30DayTimer(adv) {
+      const deadline = Number(adv?.nextSecurityCheckAt || (Date.now() + 25 * DAY_MS));
+      const rem = Math.max(0, deadline - Date.now());
+      const d = Math.floor(rem / DAY_MS);
+      const h = Math.floor((rem % DAY_MS) / 3600000);
+      return `${d}d ${h}h remaining`;
+    }
+
+    function computeAdvertiserCommissionDue(adv) {
+      const sellerOrders = orders.filter((o) => o.sellerEmail === adv?.email && o.status !== "CANCELLED");
+      const grossSales = sellerOrders.reduce((s, o) => s + Number(o.total || 0), 0);
+      const rate = Number(adv?.commission_rate_pct ?? 7);
+      const commissionDue = Math.round((grossSales * rate) / 100);
+      const paidTotal = auditLogs.filter((a) => a.type === "COMMISSION_DIRECT_PAID" && a.sellerEmail === adv?.email).reduce((s, a) => s + Number(a.amountRwf || 0), 0);
+      const balanceDue = Math.max(0, commissionDue - paidTotal);
+      return { salesCount: sellerOrders.length, grossSales, commissionDue, balanceDue };
+    }
+
+    function renderAdvertiserCommissionChecker() {
+      const adv = advertisers[0];
+      const info = computeAdvertiserCommissionDue(adv);
+      document.getElementById("advCommissionCheckerBody").innerHTML = `
+        <div class="rounded-xl bg-white border p-3"><div class="text-[10px] text-slate-500 uppercase">Sales (${info.salesCount})</div><div class="font-black text-mbgBlue-950">${formatCurrency(info.grossSales)}</div></div>
+        <div class="rounded-xl bg-white border p-3"><div class="text-[10px] text-slate-500 uppercase">Commission</div><div class="font-black text-mbgBlue-950">${formatCurrency(info.commissionDue)}</div></div>
+        <div class="rounded-xl bg-white border p-3"><div class="text-[10px] text-slate-500 uppercase">Balance Due</div><div class="font-black text-emerald-700">${formatCurrency(info.balanceDue)}</div></div>
+        <div class="rounded-xl bg-white border p-3"><div class="text-[10px] text-slate-500 uppercase">30-Day Timer</div><div class="font-black text-mbgBlue-950">${esc(format30DayTimer(adv))}</div></div>`;
+    }
+
+    function renderAdvertiserPanel() {
+      const adv = advertisers[0]; if (!adv) return;
+      document.getElementById("advIdentityBanner").textContent = `${adv.businessName} • ${adv.email}`;
+      document.getElementById("advStatusBadge").textContent = "VERIFIED";
+      document.getElementById("advKycSummaryText").textContent = `TIN: ${adv.tin} • GPS: ${adv.liveAddress}`;
+      document.getElementById("advOwnStockList").innerHTML = products.filter((p) => p.ownerEmail === adv.email).map((p) => `<div class="rounded-xl border bg-white p-3 text-xs"><strong>${esc(p.title)}</strong> — ${formatCurrency(p.price)} (${p.stock})</div>`).join("");
+      document.getElementById("advPaymentMethodsList").innerHTML = (adv.paymentMethods || []).map((m) => `<div class="rounded-xl border bg-white p-3 text-xs"><strong>${esc(m.name)}</strong>: ${esc(m.code)}</div>`).join("");
+      document.getElementById("advMyOrdersList").innerHTML = orders.map((o) => `<div class="rounded-xl border bg-slate-50 p-3 flex justify-between"><span>${esc(o.id)} • ${esc(o.customerName)}</span><strong>${formatCurrency(o.total)}</strong></div>`).join("");
+      document.getElementById("advChatGateBadge").textContent = "OPEN";
+      renderAdvertiserChats();
+      renderAdvertiserCommissionChecker();
+    }
+
+    function updateAdvCommissionPreview() {
+      const b = Number(document.getElementById("advBasePrice").value || 0);
+      document.getElementById("advCommissionPreview").textContent = `Listed (+7%): ${formatCurrency(Math.round(b * 1.07))}`;
+    }
+
+    function addAdvertiserOwnProduct() {
+      const title = document.getElementById("advTitle").value.trim();
+      const base = Number(document.getElementById("advBasePrice").value || 0);
+      if (!title || base <= 0) return toast("Enter title and base price.");
+      products.unshift({
+        id: Date.now(), title, category: document.getElementById("advCategory").value,
+        price: Math.round(base * 1.07), stock: Number(document.getElementById("advStockQty").value || 10),
+        condition: document.getElementById("advCondition").value, specs: document.getElementById("advSpecs").value.trim(),
+        location: document.getElementById("advLocation").value.trim() || "Kigali",
+        ownerEmail: advertisers[0].email, ownerName: advertisers[0].businessName, source: "ADVERTISER",
+        imageUrl: productPhotoDrafts.adv[0] || ""
+      });
+      productPhotoDrafts.adv = [];
+      renderAdvertiserPanel(); renderCatalog(); toast("Added to stock.");
+    }
+
+    function addAdvertiserPaymentMethod() {
+      const name = document.getElementById("advPmName").value.trim() || "MoMo";
+      const code = document.getElementById("advPmCode").value.trim();
+      if (!code) return toast("Enter payment code.");
+      advertisers[0].paymentMethods.push({ name, code, active: true });
+      renderAdvertiserPanel(); toast("Payment method saved.");
+    }
+
+    function renderAdvertiserChats() {
+      const sel = document.getElementById("advChatCustomerSelect");
+      sel.innerHTML = `<option value="preview@mbg.global">preview@mbg.global</option>`;
+      document.getElementById("advChatBox").innerHTML = chatMessages.map((m) => `<div class="p-2 rounded-xl bg-white border"><strong>${esc(m.senderName)}:</strong> ${esc(m.text)}</div>`).join("");
+    }
+    function sendAdvChat() {
+      const inp = document.getElementById("advChatInput"); if (!inp.value.trim()) return;
+      chatMessages.push({ id: "m_" + Date.now(), sellerEmail: advertisers[0].email, customerEmail: "preview@mbg.global", senderName: advertisers[0].businessName, senderRole: "seller", text: inp.value.trim() });
+      inp.value = ""; renderAdvertiserChats();
+    }
+
+    function submitAdvertiserCommissionPayment() {
+      const tx = (document.getElementById("advCommissionTxInput")?.value || "").trim();
+      if (!tx) return toast("Enter Transaction ID.");
+      const info = computeAdvertiserCommissionDue(advertisers[0]);
+      auditLogs.unshift({ id: "COMM-" + Date.now(), type: "COMMISSION_DIRECT_PAID", sellerEmail: advertisers[0].email, amountRwf: info.balanceDue || info.commissionDue, txId: tx, detail: `Verified TxID ${tx}`, createdAt: new Date().toISOString() });
+      const res = document.getElementById("advCommissionVerifyResult");
+      res.className = "rounded-xl border p-2.5 font-bold bg-emerald-50 border-emerald-300 text-emerald-900";
+      res.textContent = `Direct payment verified (TxID: ${tx}). Commission due: 0 RWF.`;
+      res.classList.remove("hidden");
+      renderAdvertiserCommissionChecker();
+    }
+
+    /* === CONTRACT MODAL === */
+    function initContractSigPad() {
+      const c = document.getElementById("contractSigCanvas");
+      if (!c || c.dataset.bound) return;
+      c.dataset.bound = "1";
+      const ctx = c.getContext("2d"); let drawing = false;
+      const pt = (ev) => { const r = c.getBoundingClientRect(), t = ev.touches ? ev.touches[0] : ev; return { x: (t.clientX - r.left) * (c.width / r.width), y: (t.clientY - r.top) * (c.height / r.height) }; };
+      const dn = (ev) => { drawing = true; contractSigHasInk = true; const p = pt(ev); ctx.beginPath(); ctx.moveTo(p.x, p.y); ev.preventDefault(); };
+      const mv = (ev) => { if (!drawing) return; const p = pt(ev); ctx.lineWidth = 2.5; ctx.strokeStyle = "#051E47"; ctx.lineTo(p.x, p.y); ctx.stroke(); ev.preventDefault(); };
+      const up = () => { drawing = false; refreshContractSubmitBtn(); };
+      c.addEventListener("mousedown", dn); c.addEventListener("mousemove", mv); window.addEventListener("mouseup", up);
+      c.addEventListener("touchstart", dn, { passive: false }); c.addEventListener("touchmove", mv, { passive: false }); window.addEventListener("touchend", up);
+    }
+    function clearContractSignature() { const c = document.getElementById("contractSigCanvas"); c?.getContext("2d").clearRect(0, 0, c.width, c.height); contractSigHasInk = false; refreshContractSubmitBtn(); }
+    function openContractModal() { openModal("contractAgreementModal"); initContractSigPad(); refreshContractSubmitBtn(); }
+    function refreshContractSubmitBtn() {
+      const agreed = Boolean(document.getElementById("contractAgreeCheckbox")?.checked);
+      const btn = document.getElementById("submitContractBtn");
+      if (btn) btn.disabled = !(agreed && contractSigHasInk && contractEvidence.screenDataUrl);
+    }
+    async function captureContractScreenshotAndTelemetry() {
+      try {
+        const stream = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: false });
+        const vid = document.createElement("video"); vid.srcObject = stream; vid.muted = true; await vid.play();
+        await new Promise((r) => setTimeout(r, 250));
+        const cv = document.createElement("canvas"); cv.width = 640; cv.height = 360;
+        cv.getContext("2d").drawImage(vid, 0, 0, 640, 360);
+        stream.getTracks().forEach((t) => t.stop());
+        contractEvidence = { screenDataUrl: cv.toDataURL("image/jpeg", 0.7), telemetry: { timestamp: new Date().toISOString() } };
+        const img = document.getElementById("contractScreenPreview");
+        img.src = contractEvidence.screenDataUrl; img.classList.remove("hidden");
+        document.getElementById("contractScreenStatus").textContent = "Screenshot captured ✓";
+        document.getElementById("contractScreenStatus").className = "text-[11px] text-emerald-700 font-bold";
+        refreshContractSubmitBtn();
+      } catch (_) { toast("Screen capture cancelled or unsupported in sandbox."); }
+    }
+    function submitSignedContract() {
+      advertisers[0].contract_signed = true;
+      closeModal("contractAgreementModal");
+      enforceAdvertiserLock();
+      toast("Contract signed & sent to Admin.");
+    }
+
+    /* === ADMIN STUDIO === */
+    function openAdminStudio() { openModal("adminStudioModal"); syncCategorySelects(); switchAdminTab("verification"); }
+    function switchAdminTab(tab) {
+      ["verification", "audit", "fraud", "orders", "wishlists", "products", "payments", "socials", "staff", "layout", "ops", "studio", "chatbot", "analytics"].forEach((t) => document.getElementById(`admTab-${t}`)?.classList.toggle("hidden", t !== tab));
+      if (tab === "verification") {
+        document.getElementById("adminVerificationList").innerHTML = advertisers.map((a) => `<div class="rounded-2xl border p-4 bg-slate-50 flex justify-between items-center"><div><strong>${esc(a.businessName)}</strong> (${esc(a.email)}) • TIN: <code>${esc(a.tin)}</code></div><span class="px-3 py-1 rounded-lg bg-emerald-700 text-white font-bold">VERIFIED</span></div>`).join("");
+      }
+      if (tab === "audit") {
+        renderAdminAuditLedger();
+        document.getElementById("adminAuditInboxList").innerHTML = auditLogs.map((a) => `<div class="rounded-xl border border-amber-300 bg-amber-50 p-3"><strong>${esc(a.type)}</strong> &bull; ${esc(a.detail)}</div>`).join("");
+      }
+      if (tab === "fraud") document.getElementById("adminFraudInboxList").innerHTML = `<p class="text-slate-500">No open fraud alerts.</p>`;
+      if (tab === "orders") document.getElementById("adminOrdersList").innerHTML = orders.map((o) => `<div class="rounded-xl border p-3 bg-slate-50 flex justify-between"><span><strong>${esc(o.id)}</strong> &bull; ${formatCurrency(o.total)} &bull; ${esc(o.status)}</span></div>`).join("");
+      if (tab === "wishlists") document.getElementById("adminWishlistsList").innerHTML = wishlists.map((w) => `<div class="p-3 rounded-xl border"><strong>${esc(w.customer_name)}</strong>: ${esc(w.note || "")}</div>`).join("") || `<p class="text-slate-500">No wishlists.</p>`;
+      if (tab === "products") document.getElementById("adminProductsList").innerHTML = products.map((p) => `<div class="p-2.5 rounded-xl border flex justify-between"><span><strong>${esc(p.title)}</strong> [${esc(p.category)}] — ${formatCurrency(p.price)}</span><button type="button" onclick="deleteProduct(${p.id})" class="text-rose-700 font-bold cursor-pointer">Delete</button></div>`).join("");
+      if (tab === "payments") document.getElementById("adminPaymentMethodsList").innerHTML = paymentMethods.map((m) => `<div class="p-2.5 rounded-xl border"><strong>${esc(m.name)}</strong>: ${esc(m.code)}</div>`).join("");
+      if (tab === "socials") document.getElementById("adminSocialsList").innerHTML = socials.map((s) => `<div class="p-2.5 rounded-xl border">${esc(s.name)}: ${esc(s.url)}</div>`).join("");
+      if (tab === "staff") document.getElementById("adminStaffList").innerHTML = staffList.map((s) => `<div class="p-2.5 rounded-xl border">${esc(s.name)}</div>`).join("") || `<p class="text-slate-500">No staff added yet.</p>`;
+      if (tab === "studio") { renderStudioPagesList(); renderStudioButtonsList(); }
+      if (tab === "chatbot") syncAiGateInputs();
+      if (tab === "analytics") {
+        document.getElementById("kpi3mRevenue").textContent = formatCurrency(orders.reduce((s, o) => s + Number(o.total || 0), 0));
+        document.getElementById("kpi3mPaidOrders").textContent = String(orders.length);
+        document.getElementById("kpi3mChatMessages").textContent = String(chatMessages.length);
+      }
+    }
+
+    function renderAdminAuditLedger() {
+      const box = document.getElementById("adminTransactionLedgerList");
+      if (!box) return;
+      box.innerHTML = orders.map((o) => `<div class="rounded-xl border bg-white p-3 flex justify-between items-center"><div><strong>${esc(o.id)}</strong> &bull; TxID: <code>${esc(o.paymentRef || "N/A")}</code> &bull; Cost: <strong>${rwfRaw(o.total)}</strong></div><span class="px-2.5 py-1 rounded-full text-[10px] font-black bg-emerald-100 text-emerald-800">${esc(o.status)}</span></div>`).join("");
+    }
+
+    function exportAuditLedgerCsv() {
+      const headers = ["Order ID", "TxID", "Cost (RWF)", "Status"];
+      const lines = [headers.join(","), ...orders.map((o) => `"${o.id}","${o.paymentRef || ""}",${o.total},"${o.status}"`)];
+      const blob = new Blob([lines.join("\n")], { type: "text/csv" });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "MBG-Audit-Ledger.csv"; a.click();
+      toast("Audit Ledger CSV exported.");
+    }
+
+    function exportAuditLedgerPdf() {
+      if (!window.jspdf) return;
+      const { jsPDF } = window.jspdf; const doc = new jsPDF({ orientation: "landscape" });
+      doc.setFontSize(14); doc.text("MBG Global — Audit Ledger", 14, 16);
+      let y = 28;
+      orders.forEach((o, i) => { doc.setFontSize(10); doc.text(`${i + 1}. ${o.id} | TxID: ${o.paymentRef || "N/A"} | ${rwfRaw(o.total)} | ${o.status}`, 14, y); y += 8; });
+      doc.save("MBG-Audit-Ledger.pdf");
+      toast("Audit Ledger PDF exported.");
+    }
+
+    function adminAddProduct(isImport) {
+      const title = document.getElementById("admProdTitle").value.trim();
+      const base = Number(document.getElementById("admProdPrice").value || 0);
+      if (!title || base <= 0) return toast("Enter title and price.");
+      products.unshift({
+        id: Date.now(), title: isImport ? `[Import] ${title}` : title,
+        category: document.getElementById("admProdCat").value, price: isImport ? Math.ceil(base * 1.2) : base,
+        stock: Number(document.getElementById("admProdStock").value || 10), condition: document.getElementById("admProdCondition").value,
+        location: document.getElementById("admProdLocation").value.trim() || "Kigali", specs: document.getElementById("admProdSpecs").value.trim(),
+        ownerEmail: "mbg_admin", ownerName: "Mizi Business Group", source: isImport ? "IMPORT" : "MBG", imageUrl: productPhotoDrafts.adm[0] || ""
+      });
+      productPhotoDrafts.adm = []; renderCatalog(); switchAdminTab("products"); toast("Product saved.");
+    }
+    function deleteProduct(id) { products = products.filter((p) => p.id !== id); renderCatalog(); switchAdminTab("products"); }
+    function savePaymentMethodFromAdmin() { paymentMethods.push({ id: "pm_" + Date.now(), name: document.getElementById("payMethodNameInput").value.trim(), code: document.getElementById("payMethodCodeInput").value.trim(), enabled: true }); switchAdminTab("payments"); }
+    function addSocialMediaFromAdmin() { const url = document.getElementById("adminSocialUrlInput").value.trim(); if (!url) return; socials.push({ id: "soc_" + Date.now(), url, name: new URL(url).hostname, icon: "fas fa-globe", color: "#082E6B" }); switchAdminTab("socials"); }
+    function confirmNewStaff() { staffList.push({ name: document.getElementById("newStaffName").value.trim(), email: document.getElementById("newStaffEmail").value.trim(), confirmed: true }); switchAdminTab("staff"); }
+    function handleAdminJpgLogoSelect(e) { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => { siteConfig.logoJpgDataUrl = r.result; applySiteConfig(); }; r.readAsDataURL(f); }
+    function saveSiteLayoutSettingsToDb() { siteConfig.brandTitle = document.getElementById("cfgBrandTitle").value.trim() || siteConfig.brandTitle; siteConfig.fullBgImageUrl = document.getElementById("cfgFullBgUrlInput").value.trim() || siteConfig.fullBgImageUrl; applySiteConfig(); toast("Layout updated."); }
+    function publishBroadcast() { siteConfig.broadcastMessage = document.getElementById("admBroadcastInput").value.trim(); applySiteConfig(); }
+    function publishLocation() { siteConfig.locationPublished = true; siteConfig.locationTitle = document.getElementById("admLocTitle").value.trim(); siteConfig.locationAddress = document.getElementById("admLocAddr").value.trim(); applySiteConfig(); }
+    function dismissBroadcastBanner() { document.getElementById("broadcastAlertBanner").classList.add("hidden"); }
+
+    function checkAndRunStudioCode() {
+      const code = (document.getElementById("studioCodeEditor")?.value || "").trim();
+      const anim = document.getElementById("studioPageAnim")?.value || "anim-rise";
+      if (!code) return toast("Paste HTML first.");
+      document.getElementById("studioCodeSandboxFrame").srcdoc = `<!DOCTYPE html><html><body class="${anim}">${code}</body></html>`;
+      checkedStudioCode = code;
+      document.getElementById("studioCodeStatus").textContent = "Status: Running in sandbox.";
+    }
+    function publishStudioPage() {
+      const title = (document.getElementById("studioPageTitle")?.value || "").trim();
+      const code = (document.getElementById("studioCodeEditor")?.value || "").trim();
+      if (!title || !code) return toast("Title and code required.");
+      siteConfig.customPages.unshift({ id: "pg_" + Date.now(), title, anim: document.getElementById("studioPageAnim").value, instructions: document.getElementById("studioInstructions").value.trim(), html: code });
+      renderStudioPagesList(); renderCustomPagesNav(); toast(`Published "${title}".`);
+    }
+    function renderStudioPagesList() {
+      document.getElementById("studioPublishedPagesList").innerHTML = siteConfig.customPages.map((p) => `<div class="rounded-xl border p-2.5 flex justify-between"><strong>${esc(p.title)}</strong><button type="button" onclick="openCustomPage('${esc(p.id)}');closeModal('adminStudioModal');" class="text-mbgBlue-900 font-bold cursor-pointer">Open</button></div>`).join("") || `<p class="text-slate-500">No custom pages yet.</p>`;
+    }
+    function renderCustomPagesNav() {
+      document.getElementById("customPagesNavBar").innerHTML = siteConfig.customPages.map((p) => `<button type="button" onclick="openCustomPage('${esc(p.id)}')" class="px-3.5 py-1.5 rounded-full bg-white border-2 border-mbgBlue-200 text-mbgBlue-950 font-black text-xs cursor-pointer">${esc(p.title)}</button>`).join("");
+    }
+    function openCustomPage(id) {
+      const p = siteConfig.customPages.find((x) => x.id === id); if (!p) return;
+      document.getElementById("customerPortalSection").classList.add("hidden");
+      document.getElementById("advertiserPortalSection").classList.add("hidden");
+      const v = document.getElementById("customPublishedPageViewer"); v.classList.remove("hidden");
+      document.getElementById("customPageViewerTitle").textContent = p.title;
+      document.getElementById("customPageViewerInstructions").textContent = p.instructions || "";
+      document.getElementById("customPageViewerFrame").srcdoc = `<!DOCTYPE html><html><body class="${esc(p.anim)}">${p.html}</body></html>`;
+    }
+    function closeCustomPageViewer() { document.getElementById("customPublishedPageViewer").classList.add("hidden"); document.getElementById("customerPortalSection").classList.remove("hidden"); }
+    function createBuilderButton() {
+      const label = (document.getElementById("btnBuilderLabel")?.value || "").trim() || "Promo";
+      const shape = document.getElementById("btnBuilderShape").value;
+      const color = document.getElementById("btnBuilderColor").value;
+      siteConfig.customButtons.push({ id: "btn_" + Date.now(), label, shape, color, cmd: "animate" });
+      renderCustomButtonsBar(); renderStudioButtonsList();
+    }
+    function renderCustomButtonsBar() {
+      document.getElementById("customButtonsBar").innerHTML = siteConfig.customButtons.map((b) => `<button type="button" onclick="runNaturalCommand('${esc(b.cmd)}')" style="background:${esc(b.color)}" class="text-white font-black text-xs px-4 py-2 cursor-pointer btn-shape-${esc(b.shape)}">${esc(b.label)}</button>`).join("");
+    }
+    function renderStudioButtonsList() {
+      document.getElementById("studioButtonsList").innerHTML = siteConfig.customButtons.map((b) => `<span class="px-2.5 py-1 rounded-full bg-slate-100 border text-[11px] font-bold">${esc(b.label)} (${esc(b.shape)})</span>`).join("");
+    }
+    function runNaturalCommand(cmd) {
+      if (cmd === "animate") { const el = document.getElementById("heroSectionEl"); el?.classList.remove("anim-rise"); void el?.offsetWidth; el?.classList.add("anim-rise"); toast("animate executed."); }
+      else if (cmd === "reblue") { document.getElementById("heroSectionEl")?.classList.toggle("mbg-reblue"); toast("reblue toggled."); }
+      else if (cmd === "watermark") { const wm = document.getElementById("mbgWatermarkOverlay"); wm?.classList.toggle("hidden"); if (wm && !wm.innerHTML) wm.innerHTML = Array.from({ length: 12 }, () => `<span>MBG OFFICIAL</span>`).join(""); toast("Watermark toggled."); }
+    }
+
+    function syncAiGateInputs() {
+      const g = siteConfig.aiGate || {};
+      document.getElementById("aiBotNameField").value = g.botName || "MBG AI Assistant";
+      document.getElementById("aiIconField").value = g.icon || "✦";
+      document.getElementById("aiEndpointField").value = g.endpoint || "";
+      document.getElementById("aiSystemPromptField").value = g.systemPrompt || "";
+      applyAiGate();
+    }
+    function attachAiToBrowser() {
+      siteConfig.aiGate = {
+        attached: true,
+        botName: document.getElementById("aiBotNameField").value.trim() || "MBG AI Assistant",
+        icon: document.getElementById("aiIconField").value.trim() || "✦",
+        endpoint: document.getElementById("aiEndpointField").value.trim(),
+        systemPrompt: document.getElementById("aiSystemPromptField").value.trim()
+      };
+      sessionAiApiKey = document.getElementById("aiKeyField").value.trim();
+      applyAiGate(); toast("Chatbot attached.");
+    }
+    function detachAiFromBrowser() { siteConfig.aiGate.attached = false; applyAiGate(); toast("Chatbot detached."); }
+    function applyAiGate() {
+      const g = siteConfig.aiGate || {};
+      document.getElementById("attachedAiWidget")?.classList.toggle("hidden", !g.attached);
+      document.getElementById("attachedAiHeaderName").textContent = g.botName || "MBG AI Assistant";
+      document.getElementById("attachedAiBtnLabel").textContent = g.botName || "MBG AI";
+      const badge = document.getElementById("aiGateBadge");
+      if (badge) { badge.textContent = g.attached ? "ATTACHED" : "DETACHED"; badge.className = `px-3.5 py-1.5 rounded-full font-black ${g.attached ? "bg-emerald-700 text-white" : "bg-slate-200 text-slate-800"}`; }
+    }
+    function toggleAiDrawer() { document.getElementById("attachedAiDrawer")?.classList.toggle("hidden"); }
+    async function sendAttachedAi() {
+      const inp = document.getElementById("attachedAiInput");
+      const box = document.getElementById("attachedAiMessages");
+      const q = (inp?.value || "").trim(); if (!q) return;
+      box.innerHTML += `<div class="text-right"><span class="inline-block bg-mbgBlue-900 text-white px-3 py-2 rounded-2xl rounded-tr-sm">${esc(q)}</span></div>`;
+      inp.value = "";
+      const ql = q.toLowerCase();
+      const hits = products.filter((p) => `${p.title} ${p.category} ${p.specs}`.toLowerCase().includes(ql));
+      const reply = hits.length ? "Found: " + hits.slice(0, 3).map((h) => `${h.title} (${formatCurrency(h.price)})`).join(", ") : `Categories: ${getAllCategories().join(", ")}. Free delivery from ${formatCurrency(FREE_DELIVERY_THRESHOLD)}.`;
+      box.innerHTML += `<div class="text-left"><span class="inline-block bg-white border border-slate-200 px-3 py-2 rounded-2xl rounded-tl-sm text-slate-800">${esc(reply)}</span></div>`;
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function updateBadges() {
+      document.getElementById("cartCountBadge").textContent = String(cart.reduce((s, i) => s + i.qty, 0));
+      document.getElementById("wishlistCountBadge").textContent = String(customerWishlist.length);
+      document.getElementById("admOrdersCount").textContent = String(orders.length);
+      document.getElementById("admWishlistCount").textContent = String(wishlists.length);
+      document.getElementById("admFraudCount").textContent = String(fraudAlerts.length);
+      document.getElementById("admAuditCount").textContent = String(auditLogs.length);
+    }
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      loadCartFromStorage();
+      setInternationalLanguage(currentLang);
+      setInternationalCurrency(currentCurrency);
+      syncCategorySelects();
+      renderChips();
+      applySiteConfig();
+      initGateSlider();
+      renderCatalog();
+      updateBadges();
+      updatePreviewButtons("customer");
+      setInterval(pruneExpiredCart, 60000);
+      await loadAllSupabaseData();
+      renderCatalog();
+      initGateSlider();
+    });
+  </script>
+</body>
+</html>
